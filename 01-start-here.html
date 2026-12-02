@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151a" media="(prefers-color-scheme: dark)">
+<title>Start Here — 3D Printing Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="screen.css">
+
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="home" href="index.html">&#8592; Course</a>
+  <span class="ttl">Start Here</span>
+  <button type="button" id="th" aria-label="Switch between light and dark">Theme</button>
+</div></header>
+<main class="wrap"><div class="cover">
+  <p class="eyebrow">3D printing · Book 1 of 4</p>
+  <h1>Start Here</h1>
+  <p class="sub">Your first good print, one step at a time. No jargon that isn't explained the moment it appears.</p>
+  <hr class="rule">
+  <p class="meta">
+    For: <b>Bambu Lab A1 mini</b> and <b>FlashForge AD5X</b><br>
+    Read this first, then Book 2<br>
+    Prepared <b>1 December 2026</b>
+  </p>
+</div>
+<details class="toc"><summary>Contents — 4 sections</summary><ol><li><a href="#what-the-machine-is-actually-doing">What the machine is actually doing</a></li><li><a href="#which-printer-for-which-job">Which printer for which job</a></li><li><a href="#your-first-print-step-by-step">Your first print, step by step</a></li><li><a href="#the-habit-that-makes-you-good-at-this">The habit that makes you good at this</a></li></ol></details>
+
+<h2 id="what-the-machine-is-actually-doing"><span class="n">Chapter 1</span>What the machine is actually doing</h2>
+<p class="lede">Before any settings, you need one picture in your head. Everything else in these five books hangs off it.</p>
+<p>Your printer is a <strong>hot glue gun on rails</strong>. That is not a simplification for beginners. It is literally what is happening.</p>
+<p>A motor pushes plastic string (called <strong>filament</strong>) into a small heated metal block (the <strong>hotend</strong>). The plastic melts. It squeezes out of a tiny hole at the bottom (the <strong>nozzle</strong>, usually 0.4 mm across — about the width of a pencil line). The machine drags that nozzle around while plastic comes out, drawing a flat shape on a heated metal plate (the <strong>bed</strong>).</p>
+<p>Then it moves up a fraction of a millimetre and draws the next shape on top of the first. And again. A few hundred times. The drawings stack up into an object.</p>
+<div class="box key">
+  <span class="tag">The one idea</span>
+  <p>Your object is not carved or moulded. It is <em>drawn, in lines of hot plastic, one flat slice at a time</em>. Every problem you will ever have is a problem with those lines: too thin, too thick, too hot, too cold, not stuck down, or hanging in mid-air with nothing underneath.</p>
+</div>
+
+<h3>Four words you need and nothing more, for now</h3>
+<dl class="gloss">
+  <dt>Filament</dt><dd>The plastic string on a spool. 1.75 mm thick. This is your ink.</dd>
+  <dt>Nozzle</dt><dd>The tiny hole the melted plastic comes out of. Yours is 0.4 mm unless you changed it.</dd>
+  <dt>Layer</dt><dd>One flat slice of the object. Usually 0.2 mm tall — about two sheets of paper.</dd>
+  <dt>Slicer</dt><dd>The program on your computer that chops a 3D model into those layers and writes the instructions the printer follows.</dd>
+</dl>
+
+<h2 id="which-printer-for-which-job" class="newpage"><span class="n">Chapter 2</span>Which printer for which job</h2>
+<p class="lede">You own two machines. They are not interchangeable, and picking the right one saves more time than any setting you will ever change.</p>
+
+<div class="dd">
+  <div class="do">
+    <h4>Reach for the A1 mini when</h4>
+    <ul>
+      <li>The part is small — it must fit in 180 mm each way, roughly a grapefruit</li>
+      <li>You want fine detail: figures, art pieces, anything you will look at closely</li>
+      <li>You want colour. The AMS lite feeds it four colours</li>
+      <li>You are printing PLA, PETG or TPU</li>
+    </ul>
+  </div>
+  <div class="dont">
+    <h4>Reach for the AD5X when</h4>
+    <ul>
+      <li>The part is bigger — up to 220 mm each way</li>
+      <li>You want it finished sooner. It moves the print head instead of the bed, so it can run faster without shaking the part</li>
+      <li>You want tougher plastics. Its bed reaches 110 °C instead of 80 °C</li>
+      <li>You want ABS or ASA — but only after fitting the enclosure kit</li>
+    </ul>
+  </div>
+</div>
+
+<div class="box warn">
+  <span class="tag">The hard line to remember</span>
+  <p>The A1 mini's bed stops at <b>80 °C</b>. ABS, ASA, polycarbonate and nylon all need a bed at 90–110 °C to stay stuck down. You cannot print them on the A1 mini. It is not a settings problem and no trick fixes it. Use the AD5X, with its enclosure fitted.</p>
+</div>
+
+<h2 id="your-first-print-step-by-step" class="newpage"><span class="n">Chapter 3</span>Your first print, step by step</h2>
+<p class="lede">Do this exactly. Do not change anything yet. The goal is a known-good baseline you can compare everything against later.</p>
+
+<ol class="steps">
+  <li><b>Wash the build plate.</b><span class="why">Warm water and a drop of dish soap, then dry it with a clean towel. Do not use rubbing alcohol as your main clean — it spreads the oil from your fingers around rather than lifting it off. From now on, handle the plate by its edges only.</span></li>
+  <li><b>Load a spool of plain PLA.</b><span class="why">Not silk, not matte, not carbon-filled. Plain PLA is the most forgiving plastic there is, and it is what every default setting is tuned for.</span></li>
+  <li><b>Download a test model.</b><span class="why">Search for "3DBenchy" — a small boat, and the standard test print everyone uses. Or use the sample models already in your slicer.</span></li>
+  <li><b>Open the slicer and pick your printer and filament.</b><span class="why">Bambu Studio for the A1 mini; Flash Studio Desktop (it used to be called Orca-FlashForge) for the AD5X. Choose the right printer at the top and "Generic PLA" as the filament. Change nothing else.</span></li>
+  <li><b>Click Slice, then look at the preview.</b><span class="why">The slicer shows you the layers it is about to print and an estimated time. This preview is free. Looking at it catches mistakes that cost four hours.</span></li>
+  <li><b>Send it to the printer and stay for the first layer.</b><span class="why">This is the only part of the print you must watch. If the first layer goes down flat, even and stuck, the rest will almost certainly be fine. If it does not, stop it now rather than waste three hours and a spool.</span></li>
+  <li><b>Keep the finished print.</b><span class="why">Write the date and "stock settings" on the bottom with a marker. This is your reference. When a later print looks wrong, you compare against this one instead of guessing.</span></li>
+</ol>
+
+<h3>What a good first layer looks like</h3>
+<p>The lines should be slightly squashed and touching each other with no gaps, like a solid sheet rather than a row of separate strings. If you can see the plate through gaps between lines, the nozzle is too high. If the lines look rippled and the nozzle is scraping, it is too low.</p>
+
+<h2 id="the-habit-that-makes-you-good-at-this" class="newpage"><span class="n">Chapter 4</span>The habit that makes you good at this</h2>
+<p class="lede">This is the single most important page in these five books, and it has nothing to do with technology.</p>
+<p><strong>Change one thing at a time, and write down what you changed.</strong></p>
+<p>Here is why it matters. Suppose a print comes out stringy. You go into the settings and you raise the retraction, lower the temperature, and slow the print down, all at once. The next print is clean.</p>
+<p>What fixed it? You have no idea. You cannot apply the fix to a different model, you cannot explain it to anyone, and when the problem returns in two months you will start from scratch again.</p>
+<p>Now suppose you lowered the temperature by 10 °C and nothing else. The print is clean. Now you <em>know</em> something, permanently, and you can use it forever.</p>
+<div class="box key">
+  <span class="tag">Keep a notebook</span>
+  <p>A paper notebook beside the printer beats any app, because your hands are usually dirty and the printer is usually not next to your desk. One line per print: the date, the printer, the filament, what you changed, and what happened. Six weeks of that and you will be better than most people who have been printing for years.</p>
+</div>
+
+<h3>Where to go next</h3>
+<p><strong>Book 2, The Big Manual</strong> covers every setting worth knowing, how to calibrate, all the filaments, and how to fix things when they go wrong. <strong>Book 3</strong> is two cheat sheets to pin above the printer. <strong>Book 4</strong> is parametric design — making models that resize themselves.</p>
+
+<footer class="doc">Book 1 of 4 · Start Here · prepared 1 December 2026 · ~/Documents/3d-docs/</footer><div class="pager"><a href="index.html">&#8592; <b>Course home</b></a><a href="02-big-manual.html"><b>The Big Manual</b> &#8594;</a></div></main>
+<script>
+(function(){
+  var r=document.documentElement, b=document.getElementById('th');
+  try{ var s=localStorage.getItem('t3d'); if(s) r.setAttribute('data-theme',s); }catch(e){}
+  b&&b.addEventListener('click',function(){
+    var cur=r.getAttribute('data-theme');
+    if(!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var nxt = cur==='dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme',nxt);
+    try{ localStorage.setItem('t3d',nxt); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151a" media="(prefers-color-scheme: dark)">
+<title>Cheat Sheets — 3D Printing Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="screen.css">
+
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="home" href="index.html">&#8592; Course</a>
+  <span class="ttl">Cheat Sheets</span>
+  <button type="button" id="th" aria-label="Switch between light and dark">Theme</button>
+</div></header>
+<main class="wrap"><h2 id="filament-quick-reference" style="border-top:0;padding-top:0"><span class="n">Cheat sheet 1</span>Filament quick reference</h2>
+<p class="lede">Pin this above the printer. Temperatures are starting points — the spool label wins.</p>
+<div class="tw"><table class="long">
+<thead><tr><th>Plastic</th><th class="n">Nozzle</th><th class="n">Bed</th><th class="n">Fan</th><th class="n">Dry</th><th>A1 mini</th><th>AD5X</th></tr></thead>
+<tbody>
+<tr><td class="k">PLA</td><td class="n">200–220</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">45 / 6 h</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+<tr><td class="k">PLA silk</td><td class="n">210–235</td><td class="n">55–65</td><td class="n">40–70 %</td><td class="n">45 / 6 h</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+<tr><td class="k">PLA matte</td><td class="n">205–225</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">45 / 6 h</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+<tr><td class="k">PLA-CF</td><td class="n">210–230</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">55 / 6 h</td><td class="mid">Hard nozzle</td><td class="mid">Hard nozzle</td></tr>
+<tr><td class="k">PETG</td><td class="n">230–250</td><td class="n">70–80</td><td class="n">30–50 %</td><td class="n">65 / 8 h</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+<tr><td class="k">TPU 95A</td><td class="n">220–240</td><td class="n">35–50</td><td class="n">30–60 %</td><td class="n">50 / 8 h</td><td class="yes">Slow</td><td class="yes">Slow</td></tr>
+<tr><td class="k">ABS</td><td class="n">240–270</td><td class="n">90–110</td><td class="n">0–20 %</td><td class="n">80 / 4 h</td><td class="no">NO</td><td class="mid">Enclosure</td></tr>
+<tr><td class="k">ASA</td><td class="n">250–270</td><td class="n">90–100</td><td class="n">0–20 %</td><td class="n">80 / 4 h</td><td class="no">NO</td><td class="mid">Enclosure</td></tr>
+<tr><td class="k">PC</td><td class="n">270–300</td><td class="n">100–120</td><td class="n">0–10 %</td><td class="n">100 / 6 h</td><td class="no">NO</td><td class="no">NO</td></tr>
+<tr><td class="k">Nylon</td><td class="n">260–290</td><td class="n">60–90</td><td class="n">0–20 %</td><td class="n">80 / 12 h</td><td class="no">NO</td><td class="no">NO</td></tr>
+<tr><td class="k">PVA</td><td class="n">200–220</td><td class="n">45–60</td><td class="n">50 %</td><td class="n">45 / 8 h</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+</tbody>
+</table></div>
+<details class="toc"><summary>Contents — 2 sections</summary><ol><li><a href="#filament-quick-reference">Filament quick reference</a></li><li><a href="#something-went-wrong">Something went wrong</a></li></ol></details>
+
+<div class="cards">
+  <div class="card">
+    <h4>Machine limits</h4>
+    <ul>
+      <li><b>A1 mini</b> — 180³ mm · hotend 300 °C · <b>bed 80 °C</b> · AMS lite</li>
+      <li><b>AD5X</b> — 220³ mm · hotend 300 °C · <b>bed 110 °C</b> · IFS · CoreXY</li>
+      <li>AD5X + enclosure: chamber 40–60 °C, nozzle 250–270, bed 90–100</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Everyday defaults (0.4 nozzle)</h4>
+    <ul>
+      <li>Layer height <b>0.20 mm</b> · line width 0.42</li>
+      <li>Walls <b>2</b> (3–4 if it takes load)</li>
+      <li>Infill <b>15 %</b> gyroid · top layers <b>5</b></li>
+      <li>Outer wall <b>50–120 mm/s</b></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Design clearances (per side)</h4>
+    <ul>
+      <li>Press fit <b>−0.10 to −0.05</b></li>
+      <li>Snug <b>0.10–0.15</b></li>
+      <li>Sliding <b>0.20–0.30</b></li>
+      <li>Loose / hinge <b>0.40–0.50</b></li>
+      <li>Screw hole: nominal <b>+0.3</b></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Design limits</h4>
+    <ul>
+      <li>Min wall <b>0.84 mm</b> (2 lines)</li>
+      <li>Overhang free to <b>45°</b>, OK to 60° cooled</li>
+      <li>Bridge up to <b>50 mm</b></li>
+      <li>Chamfer bottom edge <b>0.5 mm</b></li>
+      <li>Text: stroke <b>0.5</b>, depth <b>0.4</b></li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="something-went-wrong" class="newpage"><span class="n">Cheat sheet 2</span>Something went wrong</h2>
+<p class="lede">Find the symptom. Work left to right. Change one thing, print, note it.</p>
+<div class="tw"><table class="long">
+<thead><tr><th>Symptom</th><th>Try in this order</th></tr></thead>
+<tbody>
+<tr><td class="k">Won't stick to the plate</td><td>Wash plate (soap + water) → lower Z offset → bed +5 °C → brim</td></tr>
+<tr><td class="k">Bottom edge bulges</td><td>Raise Z offset → bed −5 °C → chamfer the model's bottom edge</td></tr>
+<tr><td class="k">Corners lift</td><td>Brim → bed +5 °C → fan off first layers → enclose (AD5X)</td></tr>
+<tr><td class="k">Stringy hairs</td><td><b>Dry the spool</b> → nozzle −5 to −10 °C → z-hop on → retraction</td></tr>
+<tr><td class="k">Blobs on walls</td><td>Seam → sharpest corner / scarf → pressure advance → wipe on</td></tr>
+<tr><td class="k">Layers shifted sideways</td><td>Look for a knocked-loose part → lower acceleration → belt tension</td></tr>
+<tr><td class="k">Gaps on top surface</td><td>Flow ratio up → nozzle +5 °C → one more top layer</td></tr>
+<tr><td class="k">Rough bulging surface</td><td>Flow ratio down → check filament dia = 1.75</td></tr>
+<tr><td class="k">Lumpy top (pillowing)</td><td>Top layers → 5 → infill → 20 % → ironing on</td></tr>
+<tr><td class="k">Overhangs droop</td><td>Fan 100 % → slow outer wall → nozzle −5 °C → reorient</td></tr>
+<tr><td class="k">Spaghetti everywhere</td><td>Part detached — see "won't stick" → brim → reduce warping</td></tr>
+<tr><td class="k">Horizontal banding</td><td>Z screw → draughts → turn off adaptive layer height</td></tr>
+<tr><td class="k">Faint vertical streaks</td><td>Slow outer wall → lower acceleration → vibration compensation</td></tr>
+<tr><td class="k">Clicking / clogging</td><td>Cold pull → is the hotend fan spinning? → shorter retraction → slow down</td></tr>
+<tr><td class="k">Snaps along layers</td><td><b>Dry filament</b> → nozzle +5 to +10 °C → less fan → reorient the load path</td></tr>
+<tr><td class="k">Colours bleeding</td><td>Flush volumes up → purge into infill → light before dark</td></tr>
+</tbody>
+</table></div>
+
+<div class="cards">
+  <div class="card">
+    <h4>Calibration order</h4>
+    <ul>
+      <li>1 — Bed level &amp; Z offset</li>
+      <li>2 — Flow ratio</li>
+      <li>3 — Pressure advance</li>
+      <li>4 — Temperature tower</li>
+      <li>5 — Max volumetric speed</li>
+      <li>6 — Retraction</li>
+      <li>7 — Tolerance test</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>The two rules</h4>
+    <ul>
+      <li><b>One change per print.</b> Write it down.</li>
+      <li><b>Start from the vendor profile</b>, never from zero.</li>
+      <li>Watch the first layer finish before you leave.</li>
+      <li>If a part broke: add <b>walls</b>, not infill.</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="doc">Book 3 of 4 · Cheat sheets · print double-sided and pin above the printer · hard limits in specs/printers.yaml</footer><div class="pager"><a href="02-big-manual.html">&#8592; <b>The Big Manual</b></a><a href="04-parametric-design.html"><b>Parametric Design</b> &#8594;</a></div></main>
+<script>
+(function(){
+  var r=document.documentElement, b=document.getElementById('th');
+  try{ var s=localStorage.getItem('t3d'); if(s) r.setAttribute('data-theme',s); }catch(e){}
+  b&&b.addEventListener('click',function(){
+    var cur=r.getAttribute('data-theme');
+    if(!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var nxt = cur==='dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme',nxt);
+    try{ localStorage.setItem('t3d',nxt); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151a" media="(prefers-color-scheme: dark)">
+<title>3D Printing Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="screen.css">
+
+</head>
+<body>
+<header class="bar"><div class="in">
+  <span class="home">3D Printing</span>
+  <span class="ttl">A four-book workshop course</span>
+  <button type="button" id="th" aria-label="Switch between light and dark">Theme</button>
+</div></header>
+<main class="wrap">
+<div class="hero">
+  <p class="eyebrow">FDM &#183; workshop course</p>
+  <h1>3D Printing, start to parametric</h1>
+  <p class="sub">A four-book course written against two specific machines. Every number here was checked against the vendor specs or measured on the bench, and every line of OpenSCAD was rendered before it was printed.</p>
+  <div class="rigs">
+    <span><b>Bambu Lab A1 mini</b> &#183; 180&#179; &#183; bed 80 &#176;C</span>
+    <span><b>FlashForge AD5X</b> &#183; 220&#179; &#183; bed 110 &#176;C</span>
+  </div>
+</div>
+
+<div class="box warn">
+  <span class="tag">The limit that decides everything</span>
+  <p>The A1 mini's bed stops at <b>80 &#176;C</b>. ABS, ASA, polycarbonate and nylon all need 90&#8211;110 &#176;C to stay stuck down, so they are impossible on that machine &#8212; no setting changes it. That single number sorts most of what follows.</p>
+</div>
+
+<ul class="booklist"><li><a class="bk" href="01-start-here.html"><span class="n">Book 1</span><h2>Start Here</h2><p>What the machine is doing, which printer for which job, and your first print.</p><span class="meta">Read online &#183; PDF available</span></a></li><li><a class="bk" href="02-big-manual.html"><span class="n">Book 2</span><h2>The Big Manual</h2><p>Every setting worth knowing, calibration order, filaments, and what to do when a print goes wrong.</p><span class="meta">Read online &#183; PDF available</span></a></li><li><a class="bk" href="03-cheat-sheets.html"><span class="n">Book 3</span><h2>Cheat Sheets</h2><p>Two pages to pin above the printer: filament table and symptom to fix.</p><span class="meta">Read online &#183; PDF available</span></a></li><li><a class="bk" href="04-parametric-design.html"><span class="n">Book 4</span><h2>Parametric Design</h2><p>Models that resize themselves, and publishing a customiser on MakerWorld.</p><span class="meta">Read online &#183; PDF available</span></a></li></ul>
+
+<h2 id="downloads">Download</h2>
+<p class="lede">Print Book 3 double-sided and pin it above the printer.</p>
+<ul class="dlgrid"><li><a href="pdf/01-start-here.pdf"><b>Start Here</b> PDF</a></li><li><a href="pdf/02-big-manual.pdf"><b>The Big Manual</b> PDF</a></li><li><a href="pdf/03-cheat-sheets.pdf"><b>Cheat Sheets</b> PDF</a></li><li><a href="pdf/04-parametric-design.pdf"><b>Parametric Design</b> PDF</a></li></ul>
+
+<h2 id="source">Source files</h2>
+<ul>
+  <li><a href="specs/printers.yaml">specs/printers.yaml</a> &#8212; the number authority. Printer limits, filament temperatures and design clearances, each row carrying its source and the date checked.</li>
+  <li><a href="scad/">scad/</a> &#8212; three OpenSCAD files. Every one rendered to a manifold STL before it went in the book.</li>
+</ul>
+
+<footer class="doc">Written 1 December 2026. Temperatures are tuning starting points, not vendor specifications &#8212; the spool label wins.</footer>
+</main>
+<script>
+(function(){
+  var r=document.documentElement, b=document.getElementById('th');
+  try{ var s=localStorage.getItem('t3d'); if(s) r.setAttribute('data-theme',s); }catch(e){}
+  b&&b.addEventListener('click',function(){
+    var cur=r.getAttribute('data-theme');
+    if(!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var nxt = cur==='dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme',nxt);
+    try{ localStorage.setItem('t3d',nxt); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

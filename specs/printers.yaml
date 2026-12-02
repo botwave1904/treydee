@@ -1,0 +1,91 @@
+# The single source of truth for printer numbers.
+# The local agent is instructed to quote ONLY from this file for hardware limits.
+# Every row carries where it came from and when it was checked.
+# If you change a printer or verify a number yourself, edit here and bump checked.
+
+meta:
+  owner: Kyle
+  checked: 2026-12-01
+  rule: "Numbers in this file beat anything a model says from memory."
+
+printers:
+
+  a1_mini:
+    name: Bambu Lab A1 mini
+    kinematics: bed slinger (Cartesian, moving bed)
+    enclosure: none (open frame)
+    build_volume_mm: [180, 180, 180]
+    max_hotend_c: 300
+    max_bed_c: 80
+    nozzle_default_mm: 0.4
+    nozzle_options_mm: [0.2, 0.4, 0.6, 0.8]
+    nozzle_swap: toolless hotend swap
+    multimaterial: AMS lite (4 colours)
+    slicer_primary: Bambu Studio
+    auto_calibration: flow dynamics + vibration compensation run per print
+    source: Bambu Lab published specs / wiki
+    checked: 2026-12-01
+    cannot_print:
+      - ABS   # bed cannot reach 90-110 C
+      - ASA
+      - PC
+      - PA    # nylon; also wants a hot chamber
+    note: "The 80 C bed ceiling is the hard limit that decides this printer's material list."
+
+  ad5x:
+    name: FlashForge AD5X
+    kinematics: CoreXY (fixed bed in XY)
+    enclosure: none stock; official enclosure kit sold separately
+    build_volume_mm: [220, 220, 220]
+    max_hotend_c: 300
+    max_bed_c: 110
+    nozzle_default_mm: 0.4
+    nozzle_options_mm: [0.25, 0.4, 0.6, 0.8]
+    max_travel_mm_s: 600
+    typical_print_mm_s: 300
+    max_accel_mm_s2: 20000
+    build_plate: PEI flexible steel sheet
+    multimaterial: IFS (4 colours, cuts and retracts filament)
+    slicer_primary: Flash Studio Desktop (formerly Orca-FlashForge)
+    slicer_also_supported: mainline OrcaSlicer (listed by FlashForge)
+    source: FlashForge published specs + FlashForge slicer compatibility guide
+    checked: 2026-12-01
+    with_enclosure:
+      unlocks: [ABS, ASA]
+      chamber_c: [40, 60]
+      nozzle_c: [250, 270]
+      bed_c: [90, 100]
+      source: FlashForge ABS/ASA usage guide
+
+# Starting points for tuning, NOT vendor specs. Always check the spool label.
+filaments:
+  PLA:        { nozzle_c: [200,220], bed_c: [55,65],   fan_pct: [100,100], dry_c: 45, dry_h: 6,  a1_mini: yes, ad5x: yes }
+  PLA_silk:   { nozzle_c: [210,235], bed_c: [55,65],   fan_pct: [40,70],   dry_c: 45, dry_h: 6,  a1_mini: yes, ad5x: yes, note: "cosmetic only - weak layers, poor overhangs" }
+  PLA_matte:  { nozzle_c: [205,225], bed_c: [55,65],   fan_pct: [100,100], dry_c: 45, dry_h: 6,  a1_mini: yes, ad5x: yes, note: "hides layer lines" }
+  PLA_CF:     { nozzle_c: [210,230], bed_c: [55,65],   fan_pct: [100,100], dry_c: 55, dry_h: 6,  a1_mini: hardened_nozzle, ad5x: hardened_nozzle }
+  PETG:       { nozzle_c: [230,250], bed_c: [70,80],   fan_pct: [30,50],   dry_c: 65, dry_h: 8,  a1_mini: yes, ad5x: yes, note: "z-hop on; bed at top of A1 mini range" }
+  PETG_CF:    { nozzle_c: [240,265], bed_c: [75,85],   fan_pct: [30,50],   dry_c: 65, dry_h: 8,  a1_mini: hardened_nozzle, ad5x: hardened_nozzle }
+  TPU_95A:    { nozzle_c: [220,240], bed_c: [35,50],   fan_pct: [30,60],   dry_c: 50, dry_h: 8,  a1_mini: yes, ad5x: yes, note: "print 20-40 mm/s" }
+  ABS:        { nozzle_c: [240,270], bed_c: [90,110],  fan_pct: [0,20],    dry_c: 80, dry_h: 4,  a1_mini: NO, ad5x: enclosure_required }
+  ASA:        { nozzle_c: [250,270], bed_c: [90,100],  fan_pct: [0,20],    dry_c: 80, dry_h: 4,  a1_mini: NO, ad5x: enclosure_required }
+  PC:         { nozzle_c: [270,300], bed_c: [100,120], fan_pct: [0,10],    dry_c: 100, dry_h: 6, a1_mini: NO, ad5x: NO, note: "bed needs >110 C" }
+  PA_nylon:   { nozzle_c: [260,290], bed_c: [60,90],   fan_pct: [0,20],    dry_c: 80, dry_h: 12, a1_mini: NO, ad5x: NO, note: "wants a hot chamber" }
+  PVA:        { nozzle_c: [200,220], bed_c: [45,60],   fan_pct: [50,50],   dry_c: 45, dry_h: 8,  a1_mini: yes, ad5x: yes, note: "dissolvable support" }
+
+# Design-for-FDM numbers, 0.4 mm nozzle, PLA. Loosen for PETG and ABS.
+design_rules:
+  clearance_per_side_mm:
+    press_fit:   [-0.10, -0.05]
+    snug:        [0.10, 0.15]
+    sliding:     [0.20, 0.30]
+    loose_hinge: [0.40, 0.50]
+  screw_clearance: "nominal + 0.3 mm (M3 -> 3.3, M4 -> 4.3, M5 -> 5.3)"
+  heatset_insert_M3: "boss hole 3.9 mm for a 4.0 mm OD insert"
+  min_wall_mm: 0.84
+  holes_print_undersize_mm: [0.10, 0.30]
+  overhang_free_deg: 45
+  overhang_with_good_cooling_deg: 60
+  max_bridge_mm: 50
+  bottom_chamfer_mm: [0.4, 0.6]
+  min_text_stroke_mm: 0.5
+  min_text_depth_mm: 0.4
