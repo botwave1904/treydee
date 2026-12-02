@@ -57,20 +57,25 @@ printers:
       bed_c: [90, 100]
       source: FlashForge ABS/ASA usage guide
 
-# Starting points for tuning, NOT vendor specs. Always check the spool label.
+# Drying figures corrected 2026-12-01 against Bambu Lab's published drying table
+# (wiki.bambulab.com/en/filament-acc/filament/dry-filament). Convection-oven column.
+# dry_required: true means Bambu lists drying as REQUIRED, not optional.
+# SPOOL LIMIT: low-temp spools 70 C max, high-temp spools 90 C max. Exceeding it
+# melts the spool. Flip the spool every 6 h during a long dry.
+# Nozzle/bed/fan remain starting points for tuning. Always check the spool label.
 filaments:
-  PLA:        { nozzle_c: [200,220], bed_c: [55,65],   fan_pct: [100,100], dry_c: 45, dry_h: 6,  a1_mini: yes, ad5x: yes }
-  PLA_silk:   { nozzle_c: [210,235], bed_c: [55,65],   fan_pct: [40,70],   dry_c: 45, dry_h: 6,  a1_mini: yes, ad5x: yes, note: "cosmetic only - weak layers, poor overhangs" }
-  PLA_matte:  { nozzle_c: [205,225], bed_c: [55,65],   fan_pct: [100,100], dry_c: 45, dry_h: 6,  a1_mini: yes, ad5x: yes, note: "hides layer lines" }
+  PLA:        { nozzle_c: [200,220], bed_c: [55,65],   fan_pct: [100,100], dry_c: 45, dry_h: 12, dry_required: false,  a1_mini: yes, ad5x: yes }
+  PLA_silk:   { nozzle_c: [210,235], bed_c: [55,65],   fan_pct: [40,70],   dry_c: 55, dry_h: 8,  dry_required: false,  a1_mini: yes, ad5x: yes, note: "cosmetic only - weak layers, poor overhangs" }
+  PLA_matte:  { nozzle_c: [205,225], bed_c: [55,65],   fan_pct: [100,100], dry_c: 45, dry_h: 12, dry_required: false,  a1_mini: yes, ad5x: yes, note: "hides layer lines" }
   PLA_CF:     { nozzle_c: [210,230], bed_c: [55,65],   fan_pct: [100,100], dry_c: 55, dry_h: 6,  a1_mini: hardened_nozzle, ad5x: hardened_nozzle }
   PETG:       { nozzle_c: [230,250], bed_c: [70,80],   fan_pct: [30,50],   dry_c: 65, dry_h: 8,  a1_mini: yes, ad5x: yes, note: "z-hop on; bed at top of A1 mini range" }
   PETG_CF:    { nozzle_c: [240,265], bed_c: [75,85],   fan_pct: [30,50],   dry_c: 65, dry_h: 8,  a1_mini: hardened_nozzle, ad5x: hardened_nozzle }
-  TPU_95A:    { nozzle_c: [220,240], bed_c: [35,50],   fan_pct: [30,60],   dry_c: 50, dry_h: 8,  a1_mini: yes, ad5x: yes, note: "print 20-40 mm/s" }
-  ABS:        { nozzle_c: [240,270], bed_c: [90,110],  fan_pct: [0,20],    dry_c: 80, dry_h: 4,  a1_mini: NO, ad5x: enclosure_required }
-  ASA:        { nozzle_c: [250,270], bed_c: [90,100],  fan_pct: [0,20],    dry_c: 80, dry_h: 4,  a1_mini: NO, ad5x: enclosure_required }
-  PC:         { nozzle_c: [270,300], bed_c: [100,120], fan_pct: [0,10],    dry_c: 100, dry_h: 6, a1_mini: NO, ad5x: NO, note: "bed needs >110 C" }
-  PA_nylon:   { nozzle_c: [260,290], bed_c: [60,90],   fan_pct: [0,20],    dry_c: 80, dry_h: 12, a1_mini: NO, ad5x: NO, note: "wants a hot chamber" }
-  PVA:        { nozzle_c: [200,220], bed_c: [45,60],   fan_pct: [50,50],   dry_c: 45, dry_h: 8,  a1_mini: yes, ad5x: yes, note: "dissolvable support" }
+  TPU_95A:    { nozzle_c: [220,240], bed_c: [35,50],   fan_pct: [30,60],   dry_c: 70, dry_h: 8,  dry_required: true,  a1_mini: yes, ad5x: yes, note: "print 20-40 mm/s" }
+  ABS:        { nozzle_c: [240,270], bed_c: [90,110],  fan_pct: [0,20],    dry_c: 80, dry_h: 8,  dry_required: false,  a1_mini: NO, ad5x: enclosure_required }
+  ASA:        { nozzle_c: [250,270], bed_c: [90,100],  fan_pct: [0,20],    dry_c: 80, dry_h: 8,  dry_required: false,  a1_mini: NO, ad5x: enclosure_required }
+  PC:         { nozzle_c: [270,300], bed_c: [100,120], fan_pct: [0,10],    dry_c: 80, dry_h: 8,  dry_required: true, a1_mini: NO, ad5x: NO, note: "bed needs >110 C" }
+  PA_nylon:   { nozzle_c: [260,290], bed_c: [60,90],   fan_pct: [0,20],    dry_c: 80, dry_h: 12, dry_required: true, a1_mini: NO, ad5x: NO, note: "wants a hot chamber" }
+  PVA:        { nozzle_c: [200,220], bed_c: [45,60],   fan_pct: [50,50],   dry_c: 80, dry_h: 10, dry_required: true,  a1_mini: yes, ad5x: yes, note: "dissolvable support" }
 
 # Design-for-FDM numbers, 0.4 mm nozzle, PLA. Loosen for PETG and ABS.
 design_rules:

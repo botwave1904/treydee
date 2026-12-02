@@ -1,0 +1,403 @@
+<!doctype html><html><head><meta charset="utf-8"><title>The Big Manual</title><style>
+/* Shared print stylesheet for the 3D printing course.
+   Rendered to PDF by Chrome headless. Letter paper, local fonts only. */
+@page { size: Letter; margin: 17mm 15mm 16mm 15mm; }
+
+:root{
+  --ink:#1a1d22; --ink-2:#4a5260; --ink-3:#79828f;
+  --rule:#cfd5de; --panel:#f2f4f7; --paper:#ffffff;
+  --hot:#bf3d0a;            /* hot end orange */
+  --hot-bg:#fdf0e9;
+  --go:#17694a;  --go-bg:#e6f2ec;
+  --stop:#a3202a; --stop-bg:#fbeaea;
+  --cool:#1c5b96; --cool-bg:#e9f1f9;
+  --sans:'Fira Sans','DejaVu Sans',sans-serif;
+  --mono:'Fira Mono','DejaVu Sans Mono',monospace;
+}
+*{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+html,body{ margin:0; padding:0; background:var(--paper); }
+body{ font-family:var(--sans); color:var(--ink); font-size:10.6pt; line-height:1.55; }
+
+/* ---------- cover ---------- */
+.cover{ page-break-after:always; break-after:page; padding-top:38mm; }
+.cover .eyebrow{ font-family:var(--mono); font-size:9pt; letter-spacing:.18em; text-transform:uppercase; color:var(--hot); margin:0 0 6mm; }
+.cover h1{ font-size:34pt; line-height:1.03; letter-spacing:-.02em; font-weight:700; margin:0 0 5mm; max-width:15cm; }
+.cover .sub{ font-size:13pt; color:var(--ink-2); max-width:13cm; margin:0 0 12mm; line-height:1.45; }
+.cover .rule{ border:0; border-top:3px solid var(--ink); margin:0 0 6mm; }
+.cover .meta{ font-family:var(--mono); font-size:9pt; color:var(--ink-3); line-height:1.9; }
+.cover .meta b{ color:var(--ink); font-weight:500; }
+
+/* ---------- headings ---------- */
+h2{ font-size:19pt; font-weight:700; letter-spacing:-.012em; line-height:1.12; margin:0 0 2mm;
+    padding-top:3mm; border-top:2px solid var(--ink); break-after:avoid; page-break-after:avoid; }
+h2.newpage{ break-before:page; page-break-before:always; padding-top:0; }
+h2 .n{ display:block; font-family:var(--mono); font-size:8.5pt; font-weight:400; letter-spacing:.14em;
+       text-transform:uppercase; color:var(--hot); margin-bottom:1.5mm; }
+h3{ font-size:12.5pt; font-weight:600; margin:7mm 0 1.5mm; break-after:avoid; page-break-after:avoid; }
+h4{ font-family:var(--mono); font-size:8.5pt; font-weight:500; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-3); margin:5mm 0 1.5mm; break-after:avoid; page-break-after:avoid; }
+p{ margin:0 0 3mm; }
+.lede{ font-size:11.6pt; color:var(--ink-2); margin-bottom:4mm; line-height:1.5; }
+ul,ol{ margin:0 0 3.5mm; padding-left:5mm; }
+li{ margin-bottom:1.4mm; }
+strong{ font-weight:600; }
+em{ font-style:italic; }
+code{ font-family:var(--mono); font-size:9.2pt; background:var(--panel); padding:.3mm 1mm; border-radius:1px; }
+.num{ font-family:var(--mono); font-variant-numeric:tabular-nums; }
+
+/* ---------- boxes ---------- */
+.box{ border:1px solid var(--rule); border-left:3.5px solid var(--cool); background:var(--cool-bg);
+      padding:3mm 4mm; margin:4mm 0; break-inside:avoid; page-break-inside:avoid; border-radius:0 2px 2px 0; }
+.box .tag{ display:block; font-family:var(--mono); font-size:8pt; letter-spacing:.12em; text-transform:uppercase;
+           color:var(--cool); font-weight:500; margin-bottom:1.2mm; }
+.box p:last-child{ margin-bottom:0; }
+.box.warn{ border-left-color:var(--hot); background:var(--hot-bg); }
+.box.warn .tag{ color:var(--hot); }
+.box.key{ border-left-color:var(--go); background:var(--go-bg); }
+.box.key .tag{ color:var(--go); }
+.box.stop{ border-left-color:var(--stop); background:var(--stop-bg); }
+.box.stop .tag{ color:var(--stop); }
+
+/* ---------- plain-english glossing ---------- */
+.gloss{ display:grid; break-inside:auto; grid-template-columns:38mm 1fr; gap:1mm 4mm; margin:0 0 4mm; font-size:10pt; }
+.gloss dt{ font-weight:600; color:var(--ink); }
+.gloss dd{ margin:0; color:var(--ink-2); }
+
+/* ---------- tables ---------- */
+table{ border-collapse:collapse; width:100%; font-size:9.3pt; margin:0 0 4mm;
+       break-inside:avoid; page-break-inside:avoid; }
+table.long{ break-inside:auto; page-break-inside:auto; }
+thead{ display:table-header-group; }
+th,td{ text-align:left; padding:1.6mm 2.2mm; border-bottom:.5px solid var(--rule); vertical-align:top; }
+thead th{ font-family:var(--mono); font-size:7.8pt; letter-spacing:.09em; text-transform:uppercase;
+          color:var(--ink-3); background:var(--panel); border-bottom:1px solid var(--rule); font-weight:500; }
+tbody tr{ break-inside:avoid; page-break-inside:avoid; }
+td.n,th.n{ font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+td.k{ font-weight:600; white-space:nowrap; }
+.yes{ color:var(--go); font-weight:600; }
+.no{ color:var(--stop); font-weight:600; }
+.mid{ color:var(--cool); font-weight:600; }
+tbody tr:nth-child(even){ background:#fafbfc; }
+
+/* ---------- step list ---------- */
+ol.steps{ list-style:none; padding:0; margin:0 0 4mm; counter-reset:s; }
+ol.steps > li{ counter-increment:s; position:relative; padding:2.4mm 0 2.4mm 11mm;
+               border-bottom:.5px solid var(--rule); margin:0; }
+ol.steps > li::before{ content:counter(s); position:absolute; left:0; top:2.6mm;
+                       font-family:var(--mono); font-size:11pt; font-weight:500; color:var(--hot); }
+ol.steps b{ display:block; font-weight:600; margin-bottom:.6mm; }
+ol.steps .why{ display:block; color:var(--ink-2); font-size:9.6pt; }
+
+/* ---------- do / don't ---------- */
+.dd{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin:0 0 4mm;
+     break-inside:avoid; page-break-inside:avoid; }
+.dd > div{ border:1px solid var(--rule); padding:3mm 3.5mm; border-radius:2px; }
+.dd .do{ border-left:3.5px solid var(--go); background:var(--go-bg); }
+.dd .dont{ border-left:3.5px solid var(--stop); background:var(--stop-bg); }
+.dd h4{ margin-top:0; }
+.dd .do h4{ color:var(--go); }
+.dd .dont h4{ color:var(--stop); }
+.dd ul{ margin:0; padding-left:4mm; font-size:9.6pt; }
+
+/* ---------- code ---------- */
+pre{ background:var(--panel); border:1px solid var(--rule); border-left:3px solid var(--ink-3);
+     padding:3mm 3.5mm; font-family:var(--mono); font-size:8.3pt; line-height:1.45;
+     overflow:visible; white-space:pre-wrap; margin:0 0 4mm; border-radius:0 2px 2px 0; }
+pre .c{ color:#6b7684; }
+pre .k{ color:var(--hot); }
+pre .v{ color:var(--cool); }
+
+/* ---------- figures ---------- */
+.plates{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin:0 0 2mm;
+         break-inside:avoid; page-break-inside:avoid; }
+.plate{ border:1px solid var(--rule); background:#fbfbfc; padding:2mm; border-radius:2px; margin:0; }
+.plate img{ display:block; width:100%; height:auto; }
+.plate figcaption{ font-family:var(--mono); font-size:7.8pt; color:var(--ink-2);
+                   text-align:center; padding-top:1.5mm; }
+.plate figcaption b{ color:var(--ink); font-weight:500; }
+
+/* ---------- cheat-sheet grid ---------- */
+.cards{ display:grid; grid-template-columns:1fr 1fr; gap:3.5mm; }
+.card{ border:1px solid var(--rule); border-top:3px solid var(--hot); padding:3mm 3.5mm;
+       border-radius:0 0 2px 2px; break-inside:avoid; page-break-inside:avoid; }
+.card h4{ margin:0 0 1.5mm; color:var(--hot); }
+.card ul{ margin:0; padding-left:4mm; font-size:9.4pt; }
+.card .big{ font-family:var(--mono); font-size:15pt; font-weight:500; color:var(--ink); display:block; margin-bottom:1mm; }
+
+footer.doc{ margin-top:8mm; padding-top:2.5mm; border-top:.5px solid var(--rule);
+            font-family:var(--mono); font-size:7.8pt; color:var(--ink-3); }
+
+</style></head><body>
+<div class="cover">
+  <p class="eyebrow">3D printing · Book 2 of 4</p>
+  <h1>The Big Manual</h1>
+  <p class="sub">Settings, calibration, filaments, and what to do when a print goes wrong. Plain language throughout. Every term explained where it first appears.</p>
+  <hr class="rule">
+  <p class="meta">
+    For: <b>Bambu Lab A1 mini</b> · <b>FlashForge AD5X</b><br>
+    Numbers in this book are tuning starting points, not vendor specs<br>
+    Hard printer limits live in <b>specs/printers.yaml</b><br>
+    Prepared <b>1 December 2026</b>
+  </p>
+</div>
+
+<h2><span class="n">Part 1</span>Six facts that explain every setting</h2>
+<p class="lede">Slicers show hundreds of settings and it feels arbitrary. It is not. Nearly every one exists because of one of these six physical facts. Learn the facts and you can work out a setting instead of memorising it.</p>
+<ol class="steps">
+  <li><b>You are drawing with hot plastic, one line at a time</b><span class="why">The printer lays one line of melted plastic beside the last one, then starts a new layer on top. "Quality" is really two numbers: how wide each line is, and how tall each layer is. Nothing else is happening in there.</span></li>
+  <li><b>Layers glue themselves to the layer below, and that glue is the weak point</b><span class="why">A printed part is roughly <span class="num">40–60 %</span> as strong when you pull the layers apart as it is along them. So <em>which way up you print something is a strength decision</em>. Print so the force runs along the layers, never across them. A hook printed lying down is strong; the same hook printed standing up snaps.</span></li>
+  <li><b>Hot plastic shrinks as it cools, and not evenly</b><span class="why">Corners that curl off the bed, a squashed-out bottom edge, gaps that open up mid-print, parts that measure a hair small — that is all shrinkage. Bed heat, enclosures, cooling fans and brims all exist to manage it.</span></li>
+  <li><b>The nozzle can only melt so much plastic per second</b><span class="why">Measured in cubic millimetres per second. PLA manages roughly <span class="num">12–21</span>, PETG <span class="num">8–12</span>, TPU <span class="num">3–5</span>. Layer height times line width times speed must stay under that ceiling. It is why cranking the speed up eventually makes prints worse rather than faster: the nozzle simply cannot keep up, so less plastic comes out than the slicer thinks.</span></li>
+  <li><b>Plastic with nothing under it droops</b><span class="why">A surface sloping up to about <span class="num">45°</span> holds itself, because each new line still rests half on the line below. Steeper than that and it needs a fan blowing hard, slower movement, or support structures. A flat bridge between two walls is a different case and usually spans <span class="num">40–50 mm</span> fine.</span></li>
+  <li><b>Damp filament boils inside the nozzle</b><span class="why">Plastic absorbs water from the air. At printing temperature that water flashes to steam, which makes popping sounds, blows tiny craters in the surface, leaves hairs everywhere, and badly weakens the part. A very large share of "my printer is broken" is actually "my filament is wet".</span></li>
+</ol>
+
+<h2 class="newpage"><span class="n">Part 2</span>The settings that matter</h2>
+<p class="lede">There are hundreds. Eight of them decide almost everything. Ten more are worth understanding. The rest you touch only when you have a specific named problem.</p>
+
+<div class="tier">
+  <div class="hd">Tier 1 — the eight that decide the print</div>
+  <div class="bd"><dl>
+    <dt>Layer height</dt><dd>How tall each slice is. With a 0.4 mm nozzle, the usable range is about <span class="num">0.1–0.3 mm</span>, because the plastic needs somewhere to squash but the nozzle must not drag through what it just laid. <b>0.2 mm is your default.</b> 0.12 for things you will look at closely; 0.28 when you just want it done. Halving layer height roughly doubles the time and does nothing at all for detail in the horizontal directions.</dd>
+    <dt>Wall loops</dt><dd>How many lines thick the outside shell is. This is the biggest strength lever you have. <span class="num">2</span> is the default; use <span class="num">3–4</span> for anything that takes load. Walls give you far more strength per gram of plastic than infill does.</dd>
+    <dt>Infill</dt><dd>The honeycomb inside. <span class="num">15 %</span> gyroid is right for most things. Gyroid is equally strong in every direction; grid prints faster; cubic is stiffer. Above about <span class="num">40 %</span> you are burning plastic and hours for very little — add walls instead. For something purely decorative, <span class="num">0 %</span> with 3 walls is fine.</dd>
+    <dt>Nozzle temperature</dt><dd>Set per filament, then fine-tuned. Hotter means layers stick together better but overhangs droop and you get more stringing. Cooler means crisper detail but a weaker part. The whole trade is in those two sentences.</dd>
+    <dt>Bed temperature and first-layer speed</dt><dd>The first layer decides the print. Slow it right down (<span class="num">20–30 mm/s</span>), let it squash slightly, and watch it finish before you walk away.</dd>
+    <dt>Outer wall speed</dt><dd>Everything you can see is the outer wall. Slowing just that one thing to <span class="num">50–120 mm/s</span> while the rest stays fast costs very little time and visibly improves how the part looks.</dd>
+    <dt>Cooling fan</dt><dd>PLA <span class="num">100 %</span>. PETG <span class="num">30–50 %</span> — more and the layers stop sticking to each other. ABS and ASA <span class="num">0–20 %</span>. TPU <span class="num">30–60 %</span>. Getting this wrong causes both drooping overhangs and weak parts, which is why it confuses people.</dd>
+    <dt>Supports</dt><dd>Scaffolding under overhangs, snapped off afterwards. Three things matter: the type (tree supports use less plastic and mark the surface less; normal supports hold heavy shapes better), the threshold angle (default <span class="num">30°</span>), and the gap between support and part (<span class="num">0.1–0.2 mm</span> — too small and it welds on, too large and it does not hold).</dd>
+  </dl></div>
+</div>
+
+<div class="tier">
+  <div class="hd">Tier 2 — worth understanding once you are comfortable</div>
+  <div class="bd"><dl>
+    <dt>Line width</dt><dd>Default <span class="num">0.42 mm</span> on a 0.4 nozzle. Wider is stronger and faster; narrower resolves finer detail.</dd>
+    <dt>Top and bottom layers</dt><dd>At least <span class="num">4–5</span> solid layers on top. Fewer and the infill shows through as a lumpy, pitted surface, which is called pillowing.</dd>
+    <dt>Seam position</dt><dd>Each layer's outline has to start and stop somewhere, leaving a tiny blemish. Stacked up, those make a visible line down the part. "Aligned" stacks them deliberately, "back" hides them, "sharpest corner" buries them in an edge. Bambu's scarf seam ramps the overlap and nearly removes it.</dd>
+    <dt>Retraction</dt><dd>Pulling filament back when the nozzle travels, so it does not dribble. Both your printers push filament directly at the nozzle, so <span class="num">0.5–1.5 mm</span> is the whole useful range. More is not better and causes clogs.</dd>
+    <dt>Z-hop</dt><dd>Lifting the nozzle before it travels. Turn it on for PETG, which is sticky and gets dragged about.</dd>
+    <dt>Max volumetric speed</dt><dd>The real throughput ceiling from fact 4. Set it per filament and the slicer caps speed for you instead of quietly under-extruding.</dd>
+    <dt>Flow ratio</dt><dd>Scales how much plastic comes out. A few percent low shows as gaps between the lines on top surfaces; a few percent high shows as a rough, bulging finish.</dd>
+    <dt>Pressure advance</dt><dd>Compensates for the lag between the motor pushing and plastic actually arriving. Untuned, corners bulge and the start of each line is thin. The A1 mini measures this itself every print; on the AD5X you run the test and save the number.</dd>
+    <dt>Ironing</dt><dd>A slow second pass over flat top surfaces with barely any plastic, which melts the ridges smooth. Costs time, looks excellent.</dd>
+    <dt>Adaptive layer height</dt><dd>Thin layers on curves, thick layers on straight walls. A good compromise on busts and organic shapes.</dd>
+  </dl></div>
+</div>
+
+<div class="box">
+  <span class="tag">Tier 3 — the rest</span>
+  <p>Junction deviation, coasting, wipe distance, extra restart length, infill anchor length, arc fitting, per-object acceleration. Each solves a narrow problem. Changing them at random is how people end up worse off than the settings they started with. Leave them alone until something specific sends you to them.</p>
+</div>
+
+<h2 class="newpage"><span class="n">Part 3</span>Calibration, in the order that works</h2>
+<p class="lede">These steps depend on each other. Out of order, you redo them. Do this once per brand of filament, not per colour.</p>
+<div class="tw"><table class="long">
+<thead><tr><th class="n">#</th><th>Step</th><th>What it fixes</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td class="k">Bed level &amp; Z offset</td><td>First layer sticking, squashed bottom edge, nozzle gouging the plate</td><td class="n">5 min</td></tr>
+<tr><td class="n">2</td><td class="k">Flow ratio</td><td>Gaps or ridges on top surfaces; parts measuring wrong</td><td class="n">20 min</td></tr>
+<tr><td class="n">3</td><td class="k">Pressure advance</td><td>Bulging corners, thin line starts, ghosting</td><td class="n">20 min</td></tr>
+<tr><td class="n">4</td><td class="k">Temperature tower</td><td>Layer strength, stringing, overhang quality</td><td class="n">45 min</td></tr>
+<tr><td class="n">5</td><td class="k">Max volumetric speed</td><td>Under-extrusion at speed, the extruder skipping</td><td class="n">25 min</td></tr>
+<tr><td class="n">6</td><td class="k">Retraction</td><td>Stringing, blobs, ooze between separate parts</td><td class="n">20 min</td></tr>
+<tr><td class="n">7</td><td class="k">Tolerance test</td><td>Parts that are meant to fit together</td><td class="n">30 min</td></tr>
+</tbody>
+</table></div>
+<p>Both slicers have these built in as ready-made test prints. You do not need to hunt down models. On the A1 mini, steps 3 and 5 are largely handled automatically at the start of every print. On the AD5X you run them yourself and save the result into the filament profile.</p>
+<div class="box warn">
+  <span class="tag">The classic mistake</span>
+  <p>Chasing quality by dropping to 0.08 mm layers before calibrating flow. An uncalibrated fine-layer print looks worse than a calibrated normal one, takes four times as long, and teaches you the wrong lesson — that fine layers "don't work". Calibrate first, then go fine.</p>
+</div>
+
+<h2 class="newpage"><span class="n">Part 4</span>Filaments</h2>
+<p class="lede">Temperatures are starting points for tuning. Always check the spool label first — brands differ by more than this table's ranges. The two columns on the right are the ones that decide what you can actually do.</p>
+<div class="tw"><table class="long">
+<thead><tr><th>Plastic</th><th class="n">Nozzle</th><th class="n">Bed</th><th class="n">Fan</th><th class="n">Dry at</th><th>A1 mini</th><th>AD5X</th><th>What it's for</th></tr></thead>
+<tbody>
+<tr><td class="k">PLA</td><td class="n">200–220</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">45 °C / 12 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Everything, until it isn't enough</td></tr>
+<tr><td class="k">PLA silk</td><td class="n">210–235</td><td class="n">55–65</td><td class="n">40–70 %</td><td class="n">55 °C / 8 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Shiny looks only — weak layers</td></tr>
+<tr><td class="k">PLA matte</td><td class="n">205–225</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">45 °C / 12 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Hides layer lines; art pieces</td></tr>
+<tr><td class="k">PLA-CF</td><td class="n">210–230</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">50–60 °C / 8 h</td><td class="mid">Hardened nozzle</td><td class="mid">Hardened nozzle</td><td>Stiff, matte, holds its size</td></tr>
+<tr><td class="k">PETG</td><td class="n">230–250</td><td class="n">70–80</td><td class="n">30–50 %</td><td class="n">65 °C / 8 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Outdoors, warm places, tough brackets</td></tr>
+<tr><td class="k">PETG-CF</td><td class="n">240–265</td><td class="n">75–85</td><td class="n">30–50 %</td><td class="n">65 °C / 8 h</td><td class="mid">Hardened nozzle</td><td class="mid">Hardened nozzle</td><td>Stiff functional parts</td></tr>
+<tr><td class="k">TPU 95A</td><td class="n">220–240</td><td class="n">35–50</td><td class="n">30–60 %</td><td class="n">70 °C / 8 h †</td><td class="yes">Yes, slow</td><td class="yes">Yes, slow</td><td>Gaskets, grips, phone cases, feet</td></tr>
+<tr><td class="k">ABS</td><td class="n">240–270</td><td class="n">90–110</td><td class="n">0–20 %</td><td class="n">75–85 °C / 8 h</td><td class="no">No — 80 °C bed</td><td class="mid">Enclosure needed</td><td>Heat resistance, smoothing</td></tr>
+<tr><td class="k">ASA</td><td class="n">250–270</td><td class="n">90–100</td><td class="n">0–20 %</td><td class="n">75–85 °C / 8 h</td><td class="no">No</td><td class="mid">Enclosure needed</td><td>Outdoor parts that face sun</td></tr>
+<tr><td class="k">PC</td><td class="n">270–300</td><td class="n">100–120</td><td class="n">0–10 %</td><td class="n">75–85 °C / 8 h</td><td class="no">No</td><td class="no">Bed tops out at 110</td><td>High heat, high impact</td></tr>
+<tr><td class="k">Nylon (PA)</td><td class="n">260–290</td><td class="n">60–90</td><td class="n">0–20 %</td><td class="n">75–85 °C / 8–12 h †</td><td class="no">No</td><td class="no">Wants a hot chamber</td><td>Gears, hinges, wear parts</td></tr>
+<tr><td class="k">PVA</td><td class="n">200–220</td><td class="n">45–60</td><td class="n">50 %</td><td class="n">75–85 °C / 8–12 h †</td><td class="yes">Yes, with AMS lite</td><td class="yes">Yes, with IFS</td><td>Support that dissolves in water</td></tr>
+</tbody>
+</table></div>
+
+<h3>Drying, and why you cannot skip it</h3>
+<div class="box warn">
+  <span class="tag">Corrected against Bambu Lab's drying table, 1 Dec 2026</span>
+  <p>An earlier version of this book under-stated several of these. Bambu's own published figures are hotter and longer than the folklore numbers: PLA wants <b>12 hours</b>, not six; TPU wants <b>70 °C</b> in an oven, not 50; PVA wants <b>75–85 °C</b>, not 45. Rows marked <b>†</b> are ones Bambu lists as <b>drying required</b>, not optional — TPU, PVA, nylon, PC, PLA Wood and the CF/GF filaments.</p>
+  <p><b>The spool itself has a temperature limit.</b> Bambu rates their low-temperature spools to <b>70 °C</b> and high-temperature spools to <b>90 °C</b>. Exceed it and the spool deforms into a solid lump with your filament inside it. Check which spool you have before drying anything above 70 °C.</p>
+  <p><b>Flip the spool every 6 hours</b> during a long dry so it heats evenly, and wear gloves doing it.</p>
+</div>
+<p>PETG, TPU, nylon, PVA and anything carbon-filled pull water out of ordinary room air within days. PLA is more forgiving but still goes off over months. The symptoms: crackling or popping from the nozzle, fine hairs across the print, a frosted or pitted surface, and parts that snap along the layers under light load.</p>
+<p>Dry at the temperature in the table, in a filament dryer or a food dehydrator. An oven works only if it genuinely holds a low temperature — many home ovens overshoot badly, and a spool that gets too warm fuses into a single solid lump. Store dried spools in a sealed box with fresh desiccant, and print the thirsty materials straight out of the dryer.</p>
+
+<h3>Two things people get wrong</h3>
+<p><strong>Silk PLA is a looks-only material.</strong> The additives that make it shiny also make the layers stick together poorly and overhangs droop. Beautiful vases, bad brackets.</p>
+<p><strong>Carbon-filled filament destroys brass nozzles.</strong> The fibres are abrasive and will wear the hole out of round within a spool or two, after which nothing prints right. Fit a hardened steel nozzle first, every single time.</p>
+
+<h2 class="newpage"><span class="n">Part 5</span>Do and don't</h2>
+<div class="dd">
+  <div class="do">
+    <h4>Do</h4>
+    <ul>
+      <li>Change one thing per test print, and write it down</li>
+      <li>Wash the plate with dish soap and warm water</li>
+      <li>Watch the first layer finish before walking away</li>
+      <li>Dry any spool open more than a few weeks</li>
+      <li>Chamfer the bottom edge by 0.5 mm when you design — free fix for a squashed bottom</li>
+      <li>Decide the print orientation for strength first, supports second</li>
+      <li>Add wall loops before you add infill</li>
+      <li>Keep the AD5X for big and functional, the A1 mini for fine and colourful</li>
+      <li>Save a tuned profile per brand of filament, not per colour</li>
+    </ul>
+  </div>
+  <div class="dont">
+    <h4>Don't</h4>
+    <ul>
+      <li>Don't attempt ABS, ASA, PC or nylon on the A1 mini</li>
+      <li>Don't scrape the plate with anything metal</li>
+      <li>Don't touch the printing surface with bare fingers</li>
+      <li>Don't put acetone on a PEI plate; it attacks the coating</li>
+      <li>Don't run a single-colour job through the AMS lite or IFS — the purge waste is huge for no benefit</li>
+      <li>Don't raise infill to fix a part that broke; raise wall count</li>
+      <li>Don't chase 0.08 mm layers before flow is calibrated</li>
+      <li>Don't leave carbon-filled filament loaded with a brass nozzle</li>
+      <li>Don't trust a model's stated tolerances; print a test fit</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="newpage"><span class="n">Part 6</span>When it goes wrong</h2>
+<p class="lede">Find your symptom, then work along the "try" column in order. They are ranked by how often each one is actually the cause.</p>
+<div class="tw"><table class="long">
+<thead><tr><th>What you see</th><th>Usually means</th><th>Try, in this order</th></tr></thead>
+<tbody>
+<tr><td class="k">First layer won't stick</td><td>Dirty plate, or nozzle too high</td><td>Wash plate with soap → lower Z offset → bed +5 °C → add a brim</td></tr>
+<tr><td class="k">Bottom edge bulges out</td><td>First layer squashed too hard</td><td>Raise Z offset slightly → bed −5 °C → chamfer the edge in the model</td></tr>
+<tr><td class="k">Corners curl off the bed</td><td>Uneven cooling and shrinkage</td><td>Add a brim → raise bed temp → fan off for first layers → enclose it (AD5X)</td></tr>
+<tr><td class="k">Fine hairs everywhere</td><td>Wet filament, then temperature</td><td>Dry the spool → nozzle −5 to −10 °C → turn on z-hop → tune retraction</td></tr>
+<tr><td class="k">Blobs and bumps on walls</td><td>Seam placement and pressure advance</td><td>Seam to sharpest corner or scarf → calibrate pressure advance → enable wipe</td></tr>
+<tr><td class="k">Print suddenly offset partway up</td><td>Something got knocked</td><td>Check for a part that came loose → lower acceleration → check belt tension</td></tr>
+<tr><td class="k">Gaps between lines on top</td><td>Not enough plastic coming out</td><td>Raise flow ratio → nozzle +5 °C → add a top layer</td></tr>
+<tr><td class="k">Rough, bulging surfaces</td><td>Too much plastic coming out</td><td>Lower flow ratio → check the filament diameter setting is 1.75</td></tr>
+<tr><td class="k">Lumpy, pitted top surface</td><td>Too few top layers</td><td>Top layers to 5 → infill to 20 % → turn on ironing</td></tr>
+<tr><td class="k">Overhangs droop and curl</td><td>Not enough cooling</td><td>Fan to 100 % (PLA) → slow outer wall → nozzle −5 °C → reorient the part</td></tr>
+<tr><td class="k">A bird's nest of plastic</td><td>The part came off the plate</td><td>All the adhesion fixes above → add a brim → reduce warping</td></tr>
+<tr><td class="k">Regular horizontal stripes</td><td>Mechanical or temperature wobble</td><td>Check the Z screw → check for a draught → turn off adaptive layer height</td></tr>
+<tr><td class="k">Faint vertical streaks</td><td>The machine resonating</td><td>Slow the outer wall → lower acceleration → run vibration compensation</td></tr>
+<tr><td class="k">Clogs, extruder clicking</td><td>Heat creeping up, or debris</td><td>Cold pull → check the hotend fan spins → shorten retraction → slow down</td></tr>
+<tr><td class="k">Parts snap along the layers</td><td>Layers not bonding</td><td>Dry filament → nozzle +5 to +10 °C → less fan → reorient so load runs along layers</td></tr>
+<tr><td class="k">Colours bleed into each other</td><td>Not enough purging between colours</td><td>Raise flush volumes → purge into infill → print light colours before dark</td></tr>
+</tbody>
+</table></div>
+
+<h2 class="newpage"><span class="n">Part 7</span>Multi-colour without the waste</h2>
+<p class="lede">You have two four-colour systems. They work the same way and carry the same tax: every colour change has to flush the old plastic out of the one nozzle.</p>
+<p>The AMS lite pushes filament down four paths into the A1 mini. The AD5X's IFS cuts and retracts the filament when it has finished with a colour, which makes the change cleaner. Neither swaps the nozzle — there is one nozzle, and it must be purged.</p>
+<h4>The arithmetic that surprises people</h4>
+<p>A single change flushes roughly <span class="num">60–200 mm³</span> of plastic depending on the two colours. A model using four colours that change on every layer, over two hundred layers, can easily waste more plastic than the model itself contains. That is not a fault; it is how the technology works. The job is to reduce the number of changes.</p>
+<h4>Five ways to cut it</h4>
+<ul>
+  <li><strong>Purge into the infill.</strong> Both slicers can dump flushed plastic into the part's own hollow insides instead of a waste tower. Biggest single saving available.</li>
+  <li><strong>Tune the flush volumes per colour pair.</strong> Defaults are cautious. Black into white needs a lot; cream into white needs almost none.</li>
+  <li><strong>Change colour by height, not by region.</strong> One change at 20 mm up costs one purge. The same two colours interleaved costs two hundred.</li>
+  <li><strong>Print one object at a time</strong> rather than all objects layer by layer, where height and clearance allow it.</li>
+  <li><strong>Go light to dark.</strong> Dark into light needs far more purging than the other way round.</li>
+</ul>
+<div class="box">
+  <span class="tag">Often the better answer</span>
+  <p>For a two-tone part with a simple flat colour split, print it in one colour and paint it, or use a vinyl inlay. Costs minutes and no filament. Multi-material earns its keep on interlocking colours, embedded lettering, and dissolvable supports.</p>
+</div>
+
+<h2 class="newpage"><span class="n">Part 8</span>Changing a print you downloaded</h2>
+<p class="lede">You can change a downloaded model substantially without any CAD at all. Everything here happens inside the slicer.</p>
+<h3>Orientation — the free variable</h3>
+<p>Before touching a single setting, rotate the part. Orientation decides strength, how much support is needed, which faces come out smooth, and the total time — all at once. A bracket lying flat may need no support and be strong; the same bracket standing up needs support everywhere and breaks under load. Spend one minute here before spending four hours printing.</p>
+<h3>Cut and split</h3>
+<p>Both slicers have a cut tool. Use it to fit something taller than 180 mm onto the A1 mini, to turn an awkward overhang into two support-free halves, or to split a part so its strong direction follows the load. Add dovetails or pins at the cut so the halves line up and glue well.</p>
+<h3>Paint supports on by hand</h3>
+<p>Automatic supports are generated from an angle rule and will cheerfully support things that do not need it, scarring surfaces you cared about. Painting supports onto only the overhangs that need them takes thirty seconds and gives a cleaner part.</p>
+<h3>Modifier volumes — the move most people never learn</h3>
+<p>Drop a box or cylinder into the model and give <em>that region</em> different settings from the rest: 100 % infill only around the screw holes, four extra walls only where a hinge takes load, finer layers only on the face with the detail. You get strength or quality exactly where it matters without paying for it everywhere.</p>
+<h3>Negative volumes and text</h3>
+<p>A negative volume subtracts a shape — cut a cable slot or a clearance hole into a downloaded model without opening CAD. The text tool adds raised or engraved lettering to a surface.</p>
+<h3>Two finishing tricks</h3>
+<p><strong>Spiral vase mode</strong> prints one continuous rising wall with no seam at all. It only works on shapes that are a single unbroken loop at every height, and it gives the cleanest surface possible on vases and lampshades. <strong>Ironing</strong> re-passes flat tops slowly to melt the ridges flat.</p>
+
+<h2 class="newpage"><span class="n">Part 9</span>Designing parts that actually print</h2>
+<p class="lede">These numbers are for a 0.4 mm nozzle in PLA. They are the difference between a part that assembles and a part that goes in the bin. Loosen them for PETG and ABS, which shrink more.</p>
+<h4>Clearances — the gap on each side between two mating parts</h4>
+<div class="tw"><table>
+<thead><tr><th>Fit you want</th><th class="n">Gap per side</th><th>How it behaves</th></tr></thead>
+<tbody>
+<tr><td class="k">Press fit</td><td class="n">−0.10 to −0.05 mm</td><td>Needs force to assemble, holds without glue</td></tr>
+<tr><td class="k">Snug</td><td class="n">0.10–0.15 mm</td><td>Goes together by hand, does not rattle</td></tr>
+<tr><td class="k">Sliding</td><td class="n">0.20–0.30 mm</td><td>Moves freely with little play — lids, drawers</td></tr>
+<tr><td class="k">Loose / hinge</td><td class="n">0.40–0.50 mm</td><td>Printed already assembled, frees up after a twist</td></tr>
+</tbody>
+</table></div>
+<h4>The rest of the numbers</h4>
+<ul>
+  <li><strong>Holes come out undersize</strong> by roughly 0.1–0.3 mm, because the inside of a curve gets slightly over-filled. Make vertical holes 0.2 mm bigger than you want, or drill them after.</li>
+  <li><strong>Screw clearance:</strong> nominal plus 0.3 mm. M3 → 3.3, M4 → 4.3, M5 → 5.3.</li>
+  <li><strong>Thinnest usable wall:</strong> two lines, so 0.84 mm. Thinner is unreliable and weak.</li>
+  <li><strong>Overhangs:</strong> free to 45°, usually fine to 55–60° with good cooling, support beyond that.</li>
+  <li><strong>Bridges:</strong> up to about 40–50 mm between two anchor points.</li>
+  <li><strong>Chamfer the bottom edge</strong> 0.4–0.6 mm. Free fix for the squashed bottom edge and it looks better.</li>
+  <li><strong>Round off internal corners.</strong> Sharp internal corners concentrate stress and parts crack there first.</li>
+  <li><strong>Threads:</strong> printable at M6 and up. Below that, use heat-set inserts or cut a thread with a tap. For an M3 insert with a 4.0 mm outside diameter, model a 3.9 mm hole.</li>
+  <li><strong>Lettering:</strong> at least 0.5 mm wide strokes and 0.4 mm deep, or it vanishes into the line width.</li>
+</ul>
+<div class="box warn">
+  <span class="tag">Calibrate these per material</span>
+  <p>These are starting points for PLA on a tuned machine. PETG and ABS shrink more and need looser clearances. Print a tolerance test gauge once per material and write the real numbers in your notebook — then use yours, not these.</p>
+</div>
+
+<h2 class="newpage"><span class="n">Part 10</span>Four weeks to competent</h2>
+<p class="lede">Reading is not learning. Each week below is a handful of prints with a specific question attached.</p>
+<ol class="weeks">
+  <li><b>Baseline and calibration</b>
+    <ul>
+      <li>Print a Benchy and a 20 mm cube on each machine at stock settings, and keep them</li>
+      <li>Work through calibration steps 1–5 on one PLA, both machines</li>
+      <li>Print a tolerance gauge and write down the real clearance numbers</li>
+      <li>Start the notebook: date, machine, filament, what changed, what happened</li>
+    </ul>
+  </li>
+  <li><b>Materials</b>
+    <ul>
+      <li>Run PETG on both machines and feel what slower speeds and less fan do</li>
+      <li>Run TPU on the A1 mini at 20–30 mm/s; print a gasket or a phone bumper</li>
+      <li>Deliberately print from a wet spool, then dry it and print the same file — keep both</li>
+      <li>Decide whether the AD5X enclosure kit is worth it to you</li>
+    </ul>
+  </li>
+  <li><b>Changing prints</b>
+    <ul>
+      <li>Print one downloaded model in three orientations and compare strength and finish</li>
+      <li>Use a modifier volume to put solid infill only around a screw boss</li>
+      <li>Paint supports by hand instead of generating them automatically</li>
+      <li>Do one four-colour print, then redo it purging into infill and compare the waste</li>
+    </ul>
+  </li>
+  <li><b>Parametric</b>
+    <ul>
+      <li>Work through Book 4 and render the bracket and the tray</li>
+      <li>Model something you actually need, with the numbers hardcoded first</li>
+      <li>Turn the numbers into parameters and add assert guards</li>
+      <li>Publish one customisable model on MakerWorld, or keep it as a tool you reuse</li>
+    </ul>
+  </li>
+</ol>
+
+<footer class="doc">Book 2 of 4 · The Big Manual · prepared 1 December 2026 · hard printer limits in specs/printers.yaml</footer>
+</body></html>

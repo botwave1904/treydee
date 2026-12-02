@@ -196,4 +196,13 @@ details.toc a:active{color:var(--hot)}
 .pager a b{color:var(--fg)}
 footer.doc{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);
            font-family:var(--mono);font-size:11.5px;color:var(--fg-3)}
-.newpage{}
+
+/* ---- accessibility ---- */
+a:focus-visible, button:focus-visible, summary:focus-visible, details.toc a:focus-visible{
+  outline:3px solid var(--hot); outline-offset:3px; border-radius:3px }
+.skip{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--fg);
+      padding:.7rem 1rem;z-index:100;border:2px solid var(--hot);border-radius:0 0 6px 0}
+.skip:focus{left:0}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+                       transition-duration:.01ms!important;scroll-behavior:auto!important} }

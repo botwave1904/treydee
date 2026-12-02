@@ -19,6 +19,7 @@ BOOKS = [
     ("02-big-manual",        "The Big Manual",    "Every setting worth knowing, calibration order, filaments, and what to do when a print goes wrong."),
     ("03-cheat-sheets",      "Cheat Sheets",      "Two pages to pin above the printer: filament table and symptom to fix."),
     ("04-parametric-design", "Parametric Design", "Models that resize themselves, and publishing a customiser on MakerWorld."),
+    ("05-cyberbrick",       "CyberBrick",        "Making printed things move: Bambu Lab's solderless electronics, by part number."),
 ]
 
 def body_of(stem):
@@ -45,7 +46,7 @@ def add_anchors(body):
     body = re.sub(r"<h2([^>]*)>(.*?)</h2>", repl, body, flags=re.S)
     return body, items
 
-def shell(title, book_title, inner, head_extra="", home=False):
+def shell(title, book_title, inner, head_extra="", home=False, desc="A workshop course in FDM 3D printing for the Bambu Lab A1 mini and FlashForge AD5X."):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -55,6 +56,11 @@ def shell(title, book_title, inner, head_extra="", home=False):
 <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13151a" media="(prefers-color-scheme: dark)">
 <title>{_html.escape(title)}</title>
+<meta name="description" content="{_html.escape(desc)}">
+<meta property="og:title" content="{_html.escape(title)}">
+<meta property="og:description" content="{_html.escape(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3D Printing Course">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap">
@@ -62,6 +68,7 @@ def shell(title, book_title, inner, head_extra="", home=False):
 {head_extra}
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="in">
   {'<span class="home">3D Printing</span>' if home else '<a class="home" href="index.html">&#8592; Course</a>'}
   <span class="ttl">{_html.escape(book_title)}</span>
@@ -100,11 +107,11 @@ def build_book(i, stem, title, blurb):
     nl = (f'<a href="{next_b[0]}.html"><b>{_html.escape(next_b[1])}</b> &#8594;</a>'
           if next_b else f'<a href="pdf/{stem}.pdf"><b>Download PDF</b></a>')
 
-    inner = (f'<main class="wrap">{body}'
+    inner = (f'<main class="wrap" id="main">{body}'
              f'<div class="pager">{pl}{nl}</div></main>')
     # drop the toc in right after the cover block
     inner = inner.replace("</div>\n", "</div>\n" + toc_block + "\n", 1) if toc_block else inner
-    (SITE / f"{stem}.html").write_text(shell(f"{title} — 3D Printing Course", title, inner))
+    (SITE / f"{stem}.html").write_text(shell(f"{title} — 3D Printing Course", title, inner, desc=blurb))
     return len(items)
 
 def build_index():
@@ -120,7 +127,7 @@ def build_index():
         f'<li><a href="pdf/{stem}.pdf"><b>{_html.escape(title)}</b> PDF</a></li>'
         for stem, title, _ in BOOKS)
 
-    inner = f"""<main class="wrap">
+    inner = f"""<main class="wrap" id="main">
 <div class="hero">
   <p class="eyebrow">FDM &#183; workshop course</p>
   <h1>3D Printing, start to parametric</h1>
@@ -160,4 +167,36 @@ for i, (stem, title, blurb) in enumerate(BOOKS):
     total += n
     print(f"  {stem+'.html':28} {n} sections")
 build_index()
+
+# Pages serves no directory listing, so scad/ needs a real page.
+scad_dir = SITE / "scad"
+if scad_dir.is_dir():
+    rows = "".join(
+        f'<li><a href="{f.name}"><b>{f.name}</b></a> <span class="meta">{f.stat().st_size:,} bytes</span></li>'
+        for f in sorted(scad_dir.iterdir()) if f.is_file() and f.name != "index.html")
+    (scad_dir / "index.html").write_text(shell(
+        "OpenSCAD source — 3D Printing Course", "OpenSCAD source",
+        f'''<main class="wrap" id="main"><h2 style="border-top:0;padding-top:0">Tested OpenSCAD files</h2>
+<p class="lede">Every file here was rendered and exported to a manifold STL on a local OpenSCAD 2021.01 before it went into Book 4. They are not untested samples.</p>
+<ul class="dlgrid">{rows}</ul>
+<div class="box"><span class="tag">Libraries</span><p><code>tray-customizer.scad</code> needs BOSL2. Install the MakerWorld library set into <code>~/.local/share/OpenSCAD/libraries/</code>. Note the version caveat in Book 4.</p></div>
+<div class="pager"><a href="../index.html">&#8592; <b>Course home</b></a><a href="../04-parametric-design.html"><b>Parametric Design</b> &#8594;</a></div></main>''',
+        desc="Tested OpenSCAD source files from the parametric design book."))
+    print("  scad/index.html              generated (fixes the 404)")
 print(f"  index.html                   landing · {total} sections linked")
+
+# Pages serves no directory listing, so scad/ needs a real page.
+scad_dir = SITE / "scad"
+if scad_dir.is_dir():
+    rows = "".join(
+        f'<li><a href="{f.name}"><b>{f.name}</b></a> <span class="meta">{f.stat().st_size:,} bytes</span></li>'
+        for f in sorted(scad_dir.iterdir()) if f.is_file() and f.name != "index.html")
+    (scad_dir / "index.html").write_text(shell(
+        "OpenSCAD source — 3D Printing Course", "OpenSCAD source",
+        f'''<main class="wrap" id="main"><h2 style="border-top:0;padding-top:0">Tested OpenSCAD files</h2>
+<p class="lede">Every file here was rendered and exported to a manifold STL on a local OpenSCAD 2021.01 before it went into Book 4. They are not untested samples.</p>
+<ul class="dlgrid">{rows}</ul>
+<div class="box"><span class="tag">Libraries</span><p><code>tray-customizer.scad</code> needs BOSL2. Install the MakerWorld library set into <code>~/.local/share/OpenSCAD/libraries/</code>. Note the version caveat in Book 4.</p></div>
+<div class="pager"><a href="../index.html">&#8592; <b>Course home</b></a><a href="../04-parametric-design.html"><b>Parametric Design</b> &#8594;</a></div></main>''',
+        desc="Tested OpenSCAD source files from the parametric design book."))
+    print("  scad/index.html              generated (fixes the 404)")

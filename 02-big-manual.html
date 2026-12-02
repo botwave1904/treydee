@@ -7,6 +7,11 @@
 <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13151a" media="(prefers-color-scheme: dark)">
 <title>The Big Manual — 3D Printing Course</title>
+<meta name="description" content="Every setting worth knowing, calibration order, filaments, and what to do when a print goes wrong.">
+<meta property="og:title" content="The Big Manual — 3D Printing Course">
+<meta property="og:description" content="Every setting worth knowing, calibration order, filaments, and what to do when a print goes wrong.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3D Printing Course">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap">
@@ -14,12 +19,13 @@
 
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="in">
   <a class="home" href="index.html">&#8592; Course</a>
   <span class="ttl">The Big Manual</span>
   <button type="button" id="th" aria-label="Switch between light and dark">Theme</button>
 </div></header>
-<main class="wrap"><div class="cover">
+<main class="wrap" id="main"><div class="cover">
   <p class="eyebrow">3D printing · Book 2 of 4</p>
   <h1>The Big Manual</h1>
   <p class="sub">Settings, calibration, filaments, and what to do when a print goes wrong. Plain language throughout. Every term explained where it first appears.</p>
@@ -107,22 +113,28 @@
 <div class="tw"><table class="long">
 <thead><tr><th>Plastic</th><th class="n">Nozzle</th><th class="n">Bed</th><th class="n">Fan</th><th class="n">Dry at</th><th>A1 mini</th><th>AD5X</th><th>What it's for</th></tr></thead>
 <tbody>
-<tr><td class="k">PLA</td><td class="n">200–220</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">45 °C / 6 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Everything, until it isn't enough</td></tr>
-<tr><td class="k">PLA silk</td><td class="n">210–235</td><td class="n">55–65</td><td class="n">40–70 %</td><td class="n">45 °C / 6 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Shiny looks only — weak layers</td></tr>
-<tr><td class="k">PLA matte</td><td class="n">205–225</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">45 °C / 6 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Hides layer lines; art pieces</td></tr>
-<tr><td class="k">PLA-CF</td><td class="n">210–230</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">55 °C / 6 h</td><td class="mid">Hardened nozzle</td><td class="mid">Hardened nozzle</td><td>Stiff, matte, holds its size</td></tr>
+<tr><td class="k">PLA</td><td class="n">200–220</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">45 °C / 12 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Everything, until it isn't enough</td></tr>
+<tr><td class="k">PLA silk</td><td class="n">210–235</td><td class="n">55–65</td><td class="n">40–70 %</td><td class="n">55 °C / 8 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Shiny looks only — weak layers</td></tr>
+<tr><td class="k">PLA matte</td><td class="n">205–225</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">45 °C / 12 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Hides layer lines; art pieces</td></tr>
+<tr><td class="k">PLA-CF</td><td class="n">210–230</td><td class="n">55–65</td><td class="n">100 %</td><td class="n">50–60 °C / 8 h</td><td class="mid">Hardened nozzle</td><td class="mid">Hardened nozzle</td><td>Stiff, matte, holds its size</td></tr>
 <tr><td class="k">PETG</td><td class="n">230–250</td><td class="n">70–80</td><td class="n">30–50 %</td><td class="n">65 °C / 8 h</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Outdoors, warm places, tough brackets</td></tr>
 <tr><td class="k">PETG-CF</td><td class="n">240–265</td><td class="n">75–85</td><td class="n">30–50 %</td><td class="n">65 °C / 8 h</td><td class="mid">Hardened nozzle</td><td class="mid">Hardened nozzle</td><td>Stiff functional parts</td></tr>
-<tr><td class="k">TPU 95A</td><td class="n">220–240</td><td class="n">35–50</td><td class="n">30–60 %</td><td class="n">50 °C / 8 h</td><td class="yes">Yes, slow</td><td class="yes">Yes, slow</td><td>Gaskets, grips, phone cases, feet</td></tr>
-<tr><td class="k">ABS</td><td class="n">240–270</td><td class="n">90–110</td><td class="n">0–20 %</td><td class="n">80 °C / 4 h</td><td class="no">No — 80 °C bed</td><td class="mid">Enclosure needed</td><td>Heat resistance, smoothing</td></tr>
-<tr><td class="k">ASA</td><td class="n">250–270</td><td class="n">90–100</td><td class="n">0–20 %</td><td class="n">80 °C / 4 h</td><td class="no">No</td><td class="mid">Enclosure needed</td><td>Outdoor parts that face sun</td></tr>
-<tr><td class="k">PC</td><td class="n">270–300</td><td class="n">100–120</td><td class="n">0–10 %</td><td class="n">100 °C / 6 h</td><td class="no">No</td><td class="no">Bed tops out at 110</td><td>High heat, high impact</td></tr>
-<tr><td class="k">Nylon (PA)</td><td class="n">260–290</td><td class="n">60–90</td><td class="n">0–20 %</td><td class="n">80 °C / 12 h</td><td class="no">No</td><td class="no">Wants a hot chamber</td><td>Gears, hinges, wear parts</td></tr>
-<tr><td class="k">PVA</td><td class="n">200–220</td><td class="n">45–60</td><td class="n">50 %</td><td class="n">45 °C / 8 h</td><td class="yes">Yes, with AMS lite</td><td class="yes">Yes, with IFS</td><td>Support that dissolves in water</td></tr>
+<tr><td class="k">TPU 95A</td><td class="n">220–240</td><td class="n">35–50</td><td class="n">30–60 %</td><td class="n">70 °C / 8 h †</td><td class="yes">Yes, slow</td><td class="yes">Yes, slow</td><td>Gaskets, grips, phone cases, feet</td></tr>
+<tr><td class="k">ABS</td><td class="n">240–270</td><td class="n">90–110</td><td class="n">0–20 %</td><td class="n">75–85 °C / 8 h</td><td class="no">No — 80 °C bed</td><td class="mid">Enclosure needed</td><td>Heat resistance, smoothing</td></tr>
+<tr><td class="k">ASA</td><td class="n">250–270</td><td class="n">90–100</td><td class="n">0–20 %</td><td class="n">75–85 °C / 8 h</td><td class="no">No</td><td class="mid">Enclosure needed</td><td>Outdoor parts that face sun</td></tr>
+<tr><td class="k">PC</td><td class="n">270–300</td><td class="n">100–120</td><td class="n">0–10 %</td><td class="n">75–85 °C / 8 h</td><td class="no">No</td><td class="no">Bed tops out at 110</td><td>High heat, high impact</td></tr>
+<tr><td class="k">Nylon (PA)</td><td class="n">260–290</td><td class="n">60–90</td><td class="n">0–20 %</td><td class="n">75–85 °C / 8–12 h †</td><td class="no">No</td><td class="no">Wants a hot chamber</td><td>Gears, hinges, wear parts</td></tr>
+<tr><td class="k">PVA</td><td class="n">200–220</td><td class="n">45–60</td><td class="n">50 %</td><td class="n">75–85 °C / 8–12 h †</td><td class="yes">Yes, with AMS lite</td><td class="yes">Yes, with IFS</td><td>Support that dissolves in water</td></tr>
 </tbody>
 </table></div>
 
 <h3>Drying, and why you cannot skip it</h3>
+<div class="box warn">
+  <span class="tag">Corrected against Bambu Lab's drying table, 1 Dec 2026</span>
+  <p>An earlier version of this book under-stated several of these. Bambu's own published figures are hotter and longer than the folklore numbers: PLA wants <b>12 hours</b>, not six; TPU wants <b>70 °C</b> in an oven, not 50; PVA wants <b>75–85 °C</b>, not 45. Rows marked <b>†</b> are ones Bambu lists as <b>drying required</b>, not optional — TPU, PVA, nylon, PC, PLA Wood and the CF/GF filaments.</p>
+  <p><b>The spool itself has a temperature limit.</b> Bambu rates their low-temperature spools to <b>70 °C</b> and high-temperature spools to <b>90 °C</b>. Exceed it and the spool deforms into a solid lump with your filament inside it. Check which spool you have before drying anything above 70 °C.</p>
+  <p><b>Flip the spool every 6 hours</b> during a long dry so it heats evenly, and wear gloves doing it.</p>
+</div>
 <p>PETG, TPU, nylon, PVA and anything carbon-filled pull water out of ordinary room air within days. PLA is more forgiving but still goes off over months. The symptoms: crackling or popping from the nozzle, fine hairs across the print, a frosted or pitted surface, and parts that snap along the layers under light load.</p>
 <p>Dry at the temperature in the table, in a filament dryer or a food dehydrator. An oven works only if it genuinely holds a low temperature — many home ovens overshoot badly, and a spool that gets too warm fuses into a single solid lump. Store dried spools in a sealed box with fresh desiccant, and print the thirsty materials straight out of the dryer.</p>
 

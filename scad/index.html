@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151a" media="(prefers-color-scheme: dark)">
+<title>OpenSCAD source — 3D Printing Course</title>
+<meta name="description" content="Tested OpenSCAD source files from the parametric design book.">
+<meta property="og:title" content="OpenSCAD source — 3D Printing Course">
+<meta property="og:description" content="Tested OpenSCAD source files from the parametric design book.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3D Printing Course">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="screen.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="home" href="index.html">&#8592; Course</a>
+  <span class="ttl">OpenSCAD source</span>
+  <button type="button" id="th" aria-label="Switch between light and dark">Theme</button>
+</div></header>
+<main class="wrap" id="main"><h2 style="border-top:0;padding-top:0">Tested OpenSCAD files</h2>
+<p class="lede">Every file here was rendered and exported to a manifold STL on a local OpenSCAD 2021.01 before it went into Book 4. They are not untested samples.</p>
+<ul class="dlgrid"><li><a href="README.md"><b>README.md</b></a> <span class="meta">1,153 bytes</span></li><li><a href="bracket-variant.scad"><b>bracket-variant.scad</b></a> <span class="meta">1,611 bytes</span></li><li><a href="bracket.scad"><b>bracket.scad</b></a> <span class="meta">1,610 bytes</span></li><li><a href="tray-customizer.scad"><b>tray-customizer.scad</b></a> <span class="meta">2,923 bytes</span></li></ul>
+<div class="box"><span class="tag">Libraries</span><p><code>tray-customizer.scad</code> needs BOSL2. Install the MakerWorld library set into <code>~/.local/share/OpenSCAD/libraries/</code>. Note the version caveat in Book 4.</p></div>
+<div class="pager"><a href="../index.html">&#8592; <b>Course home</b></a><a href="../04-parametric-design.html"><b>Parametric Design</b> &#8594;</a></div></main>
+<script>
+(function(){
+  var r=document.documentElement, b=document.getElementById('th');
+  try{ var s=localStorage.getItem('t3d'); if(s) r.setAttribute('data-theme',s); }catch(e){}
+  b&&b.addEventListener('click',function(){
+    var cur=r.getAttribute('data-theme');
+    if(!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var nxt = cur==='dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme',nxt);
+    try{ localStorage.setItem('t3d',nxt); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

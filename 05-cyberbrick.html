@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13151a" media="(prefers-color-scheme: dark)">
+<title>CyberBrick — 3D Printing Course</title>
+<meta name="description" content="Making printed things move: Bambu Lab&#x27;s solderless electronics, by part number.">
+<meta property="og:title" content="CyberBrick — 3D Printing Course">
+<meta property="og:description" content="Making printed things move: Bambu Lab&#x27;s solderless electronics, by part number.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="3D Printing Course">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="screen.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="home" href="index.html">&#8592; Course</a>
+  <span class="ttl">CyberBrick</span>
+  <button type="button" id="th" aria-label="Switch between light and dark">Theme</button>
+</div></header>
+<main class="wrap" id="main"><div class="cover">
+  <p class="eyebrow">3D printing · Book 5 of 5</p>
+  <h1>CyberBrick</h1>
+  <p class="sub">Making printed things move. Bambu Lab's solderless electronics system, what is in the box, what it can and cannot do, and how to design a model around it.</p>
+  <hr class="rule">
+  <p class="meta">
+    Specs taken from <b>Bambu Lab's CyberBrick wiki</b>, 1 December 2026<br>
+    Community-reported limits are marked as such<br>
+    Prints on either of your machines in plain PLA
+  </p>
+</div>
+<details class="toc"><summary>Contents — 6 sections</summary><ol><li><a href="#what-it-is-and-why-it-belongs-in-this-course">What it is, and why it belongs in this course</a></li><li><a href="#the-hardware-by-part-number">The hardware, by part number</a></li><li><a href="#designing-a-model-around-it">Designing a model around it</a></li><li><a href="#programming-it">Programming it</a></li><li><a href="#reading-the-status-light">Reading the status light</a></li><li><a href="#build-order-for-your-first-one">Build order for your first one</a></li></ol></details>
+
+<h2 id="what-it-is-and-why-it-belongs-in-this-course"><span class="n">Chapter 1</span>What it is, and why it belongs in this course</h2>
+<p class="lede">Up to now every book has been about making a shape. This one is about making the shape do something.</p>
+<p>CyberBrick is a set of small circuit boards, motors, servos and lights that plug into each other with keyed connectors. No soldering. You print a model from MakerWorld, drop the boards into the cavities the designer left for them, plug in the motors, and drive it with a remote control that you also printed.</p>
+<p>It belongs in a 3D printing course for one reason: <strong>it is the cheapest way to find out whether your printed parts are any good.</strong> A bracket on a shelf never tells you your tolerances were sloppy. A gearbox that has to turn under load tells you immediately. Every lesson in Book 2 about clearances, layer orientation and strength gets a pass or fail here within a minute of switching on.</p>
+<div class="box key">
+  <span class="tag">One board, every project</span>
+  <p>All current CyberBrick projects use the same core board. You are not buying a new controller for each model — you move the same one between them. That is the whole design idea, and it is why the parts are worth owning even for one project.</p>
+</div>
+
+<h2 id="the-hardware-by-part-number"><span class="n">Chapter 2</span>The hardware, by part number</h2>
+<p class="lede">Buy by the code. The wiki, the store and the model listings all use these, and guessing from a photo wastes money.</p>
+
+<h3>The brain</h3>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Code</th><th class="n">Key numbers</th><th>What you need to know</th></tr></thead>
+<tbody>
+<tr><td class="k">Multi-Function Controller Core</td><td class="k">XA003</td><td class="n">USB-C in 5 V<br>Battery in 3.7–12.6 V<br>Range 4 m</td><td>ESP32-C3 microcontroller with Bluetooth and WiFi. Carries a reset button, a programmable user button, a USB-C port for firmware, and pin headers that plug into a shield. There is also a solder pad header if you want to wire something custom.</td></tr>
+</tbody>
+</table></div>
+<div class="box warn">
+  <span class="tag">Read the range number again</span>
+  <p>Remote control range is <b>4 metres</b>. This is an indoor desk-and-living-room system, not something to drive down the street. Plan your projects accordingly.</p>
+</div>
+
+<h3>The two shields</h3>
+<p>The core board does nothing useful alone. It slots into one of two base boards, and which one you choose decides whether that core is a remote control or a vehicle.</p>
+<div class="tw"><table class="long">
+<thead><tr><th>Shield</th><th>Code</th><th class="n">Power</th><th>Ports</th></tr></thead>
+<tbody>
+<tr><td class="k">Transmitter<br>(the remote)</td><td class="k">XA005</td><td class="n">4.5–12.6 V<br>65 mA</td><td><b>6 × analogue in</b> (L1–L3, R1–R3), 3-pin SH1.0 — joysticks and rocker switches<br><b>4 × digital in</b> (K1–K4), 2-pin SH1.0 — buttons and switches<br>1 × XH2.54 power</td></tr>
+<tr><td class="k">Receiver<br>(the vehicle)</td><td class="k">XA004</td><td class="n">7.4–12.6 V<br>3 A max</td><td><b>2 × DC motor</b> (M1, M2), 2-pin SH1.0 — direction and PWM speed<br><b>4 × servo</b> (S1–S4), 3-pin — pin 1 signal, pin 2 is 5 V, pin 3 is ground<br><b>2 × LED</b> (D1, D2), 3-pin SH1.0 — WS2812<br>1 × XH2.54 power</td></tr>
+</tbody>
+</table></div>
+<div class="box stop">
+  <span class="tag">The constraint that shapes every design</span>
+  <p>Two DC motors. Four servos. Two LED chains. That is the entire budget on one receiver, and no amount of clever printing adds a port. Count your moving parts <em>before</em> you model anything. A four-wheel-drive truck with independent steering and a working tipper has already run out of outputs.</p>
+  <p>Note also that the receiver wants <b>7.4 V minimum</b> while the transmitter will run from 4.5 V. A 3×AAA pack (4.5 V) runs the remote but will not run the vehicle. The vehicle wants the 7.4 V lithium pack.</p>
+</div>
+
+<h3>Inputs — things you push</h3>
+<div class="tw"><table>
+<thead><tr><th>Module</th><th>Code</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td class="k">Single-axis joystick</td><td class="k">XA009</td><td>One analogue value, self-centring. One for throttle, another for steering. Two of them drive a tracked vehicle, one per track.</td></tr>
+<tr><td class="k">Dual-axis joystick</td><td class="k">XA011</td><td>Two values from one stick, for when the movements are related — speed on one axis, steering on the other.</td></tr>
+<tr><td class="k">Three-position rocker</td><td class="k">XA010</td><td>Holds left, centre or right. Lights off / low / high, or switching which vehicle the remote is talking to.</td></tr>
+<tr><td class="k">Momentary button</td><td class="k">XA008</td><td>Short press, long press, press-down and release are all detectable. Good for firing a mechanism or cycling light modes.</td></tr>
+<tr><td class="k">Power switch</td><td class="k">XA007</td><td>Wires in series between battery and shield so you can switch off without unplugging the battery. Fit one or you will flatten packs in standby.</td></tr>
+</tbody>
+</table></div>
+
+<h3>Outputs — things that move or glow</h3>
+<div class="tw"><table class="long">
+<thead><tr><th>Module</th><th>Code</th><th>Behaviour</th><th>Typical job</th></tr></thead>
+<tbody>
+<tr><td class="k">030 micro DC motor</td><td class="k">LA024</td><td>Brushed, continuous, speed controlled by PWM but not precisely held</td><td>Drive wheels, turntables — anything that just needs to spin</td></tr>
+<tr><td class="k">N20 gear motor</td><td class="k">LA002 / LA003 / LA004</td><td>150, 400 or 1000 RPM variants. Smaller than the 030, lower torque</td><td>Small chassis, robot-arm joints. Side-shaft versions self-lock</td></tr>
+<tr><td class="k">9 g servo, 180°</td><td class="k">PG001</td><td><b>Position</b> closed loop — holds an angle</td><td>Steering racks, joint angles, anything that must point somewhere</td></tr>
+<tr><td class="k">9 g servo, 360°</td><td class="k">PG002</td><td><b>Speed</b> closed loop — holds a speed, quietly, with low torque</td><td>Slow decorative rotation</td></tr>
+<tr><td class="k">Electric push rod</td><td class="k">B-PG003</td><td>Linear push-pull, <b>25 mm</b> of travel, speed fixed at 100 %</td><td>Tipper beds, lifting forks, adjustable ride height</td></tr>
+<tr><td class="k">WS2812 LED hub</td><td class="k">XA006</td><td>Fans one LED port out to four addressable beads</td><td>Headlights, beacons, indicators</td></tr>
+<tr><td class="k">WS2812 RGB LED</td><td class="k">KB003</td><td>Single addressable bead on a lead</td><td>Any individual light</td></tr>
+</tbody>
+</table></div>
+<div class="box">
+  <span class="tag">The 180 versus 360 trap</span>
+  <p>PG001 and PG002 look identical and do completely different things. The <b>180°</b> servo holds an <em>angle</em> — tell it 45° and it goes there and stays. The <b>360°</b> servo holds a <em>speed</em> — it rotates continuously and you control how fast. Putting a 360 in a steering rack gives you a car that turns and never stops turning. Mark them with a paint pen the day they arrive.</p>
+</div>
+
+<h3>Mechanical bits worth knowing about</h3>
+<p>The ecosystem also includes a plastic differential gear kit (<span class="num">LA026</span>), rubber tyres at Ø33.7 × 13.85 mm (<span class="num">LA027</span>), a 1:48 reduction gear kit (<span class="num">LA016</span>), 4 × 2 mm magnets (<span class="num">CA001</span>), two compression springs (<span class="num">BB007</span>, <span class="num">BB016</span>), M2.5 × 6 button-head screws (<span class="num">AA050</span>) and 0.6 mm nylon cord. Every one has a downloadable CAD model, which matters a great deal for the next chapter.</p>
+
+<h2 id="designing-a-model-around-it" class="newpage"><span class="n">Chapter 3</span>Designing a model around it</h2>
+<p class="lede">This is where Books 2 and 4 cash out. The electronics are fixed objects; your printed part has to accept them.</p>
+
+<h3>Start from the official CAD</h3>
+<p>Bambu publishes a downloadable CAD model for every component. Use them. Import the board into your design and cut the pocket around the real geometry rather than measuring a photograph with calipers. This is the single biggest time saver available, and it is free.</p>
+
+<h3>The clearance numbers, applied</h3>
+<p>From Book 2's table, with the specific case for each:</p>
+<ul>
+  <li><strong>Board pockets: sliding fit, 0.20–0.30 mm per side.</strong> You want the board to drop in and come out again, because you are going to move it to the next project. A press fit on a circuit board is how you snap a circuit board.</li>
+  <li><strong>Motor and servo mounts: snug, 0.10–0.15 mm.</strong> These take torque. Any slop here shows up as backlash and a vehicle that wanders.</li>
+  <li><strong>Screw holes for the M2.5 hardware: 2.8 mm.</strong> Nominal plus 0.3.</li>
+  <li><strong>Magnet pockets for the 4 × 2 mm magnets: press fit, −0.05 to −0.1 mm,</strong> then a drop of superglue anyway. Magnets that fall out inside a model are miserable to retrieve.</li>
+  <li><strong>Cable routes: 3 mm wide minimum.</strong> The SH1.0 connectors are small but the plug housing is not. Route a channel, not a hole, so you can lay the wire in after assembly instead of threading it.</li>
+</ul>
+
+<h3>Orientation matters more here than anywhere else</h3>
+<p>Go back to fact 2 in Book 2: parts are 40–60 % as strong across layers as along them. A motor mount takes a twisting load every time the motor starts and stops. Print it so the layers run with that load, not across it. A gearbox housing that splits along a layer line is the most common CyberBrick failure, and it is always an orientation decision made carelessly.</p>
+
+<h3>Material</h3>
+<p>Plain PLA is fine for almost all of it, and it is what the official models assume. Two exceptions worth making:</p>
+<ul>
+  <li><strong>Anything that gets warm or sits in a car:</strong> PETG. PLA softens around 60 °C and a closed car in summer passes that easily.</li>
+  <li><strong>Tyres, bumpers, feet:</strong> TPU at 20–40 mm/s. This is the single best use of TPU in the whole hobby.</li>
+</ul>
+<p>Both printers handle all three. Use the AD5X for anything over 180 mm.</p>
+
+<h2 id="programming-it" class="newpage"><span class="n">Chapter 4</span>Programming it</h2>
+<p class="lede">There are two levels, and the gap between them is larger than the marketing suggests.</p>
+
+<h3>Level 1 — the app</h3>
+<p>Out of the box you configure everything in the CyberBrick app. You bind a joystick channel to a motor, or set a rule such as "when this stick goes forward, flash the lights red". Each rule has a Test button that fires it on the real hardware, which is genuinely useful for checking wiring before you close up a model.</p>
+<p>Two concepts the app uses, worth learning by name:</p>
+<ul>
+  <li><strong>Behaviour control</strong> maps an analogue channel continuously onto an output — stick position becomes motor speed or servo angle.</li>
+  <li><strong>Event control</strong> splits a channel into three bands (above, at, below centre) and switches a state. This is how you link indicators to steering.</li>
+</ul>
+<p>Also in the app: <strong>mid-point calibration and dead-zone adjustment</strong> for a drifting joystick, and <strong>bias</strong> for a motor, which sets what it does when the stick is centred. And "haptic optimisation", which is a non-linear stick-to-speed curve giving fine control at low speed and quick response at the top.</p>
+
+<h3>Level 2 — MicroPython</h3>
+<p>The firmware is a customised extension of MicroPython. There is a Code (BETA) box in the app where you can run your own snippet, and over USB you can reach a REPL.</p>
+<div class="box stop">
+  <span class="tag">Know these limits before you plan a project</span>
+  <p>The following are <b>community-reported</b>, not vendor-documented, and they are the difference between a weekend of fun and a weekend of frustration:</p>
+  <p><b>You cannot flash your own firmware.</b> An experienced ESP32 developer reported in February 2026 that the chip ships with flash encryption and secure boot permanently enabled at the factory. MicroPython running on Bambu's firmware is the only route in. If you were planning to treat this as a general ESP32 board, do not.</p>
+  <p><b>The code box holds about 2,048 characters.</b> That is a snippet, not a program.</p>
+  <p><b>Variables do not survive between snippets.</b> One workaround people use is stashing values on the global motor controller object.</p>
+  <p><b>The ESP32-C3 cannot act as a USB keyboard or mouse</b> — the C3 variant lacks USB HID. Not the ESP32 you may be picturing.</p>
+  <p>On the plus side, the board runs its control loop from <code>boot.py</code>; connect over USB and press <kbd>Ctrl-C</kbd> and you have the REPL.</p>
+</div>
+
+<h2 id="reading-the-status-light"><span class="n">Chapter 5</span>Reading the status light</h2>
+<p class="lede">The core board has one RGB LED and it tells you exactly what is wrong. This table is the fastest debugging tool in the system, and almost nobody knows it exists.</p>
+<div class="tw"><table class="long">
+<thead><tr><th>Colour and pattern</th><th class="n">Hex</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td class="k">Green, steady</td><td class="n">00FF00</td><td>Powered on, nothing connected yet</td></tr>
+<tr><td class="k">Blue, steady</td><td class="n">0000FF</td><td>Bluetooth connected</td></tr>
+<tr><td class="k">Yellow, steady</td><td class="n">FFFF00</td><td>2.4 GHz link up (remote talking to vehicle)</td></tr>
+<tr><td class="k">Blue / yellow alternating, 0.5 Hz</td><td class="n">—</td><td>Both Bluetooth and 2.4 GHz connected</td></tr>
+<tr><td class="k">Blue, blinking 5 Hz</td><td class="n">0000FF</td><td>Configuration file transferring</td></tr>
+<tr><td class="k">Green, blinking 1 Hz for 5 s</td><td class="n">00FF00</td><td>"Find my Core" identification</td></tr>
+<tr><td class="k">White, steady</td><td class="n">FFFFFF</td><td>Firmware update waiting to start</td></tr>
+<tr><td class="k">White, blinking 10 Hz</td><td class="n">FFFFFF</td><td>Firmware update in progress — do not unplug</td></tr>
+<tr><td class="k">Red, steady</td><td class="n">FF0000</td><td>Firmware update failed</td></tr>
+<tr><td class="k">Red, blinking 10 Hz</td><td class="n">FF0000</td><td>Firmware key partition corrupted</td></tr>
+<tr><td class="k">Purple, blinking 1 Hz</td><td class="n">FF00FF</td><td><b>MicroPython stopped</b> — a crash, an error, or you dropped into the REPL</td></tr>
+</tbody>
+</table></div>
+<div class="box key">
+  <span class="tag">The two that will actually save you</span>
+  <p><b>Purple blinking at 1 Hz</b> means your code died. If you have been editing the Code box and the model goes unresponsive, that light is telling you it is your snippet, not the wiring, not the battery, and not the radio. Nothing else gives you that answer in one second.</p>
+  <p><b>Steady red versus red at 10 Hz</b> are different faults. Steady red is a failed update, which you retry. Red blinking fast is a corrupted key partition, which is a deeper problem and a support ticket.</p>
+  <p>One caveat: if you are running custom code, your program can redefine the LED, so these only hold while the official firmware is driving it.</p>
+</div>
+
+<h2 id="build-order-for-your-first-one"><span class="n">Chapter 6</span>Build order for your first one</h2>
+<ol class="steps">
+  <li><b>Pick an official model, not a community one</b><span class="why">Start with the CyberBrick Official Forklift, Truck or SoccerBot. They are designed by the people who made the boards, the cavities fit, and when something does not work you know it is you.</span></li>
+  <li><b>Print the chassis in PLA at 0.2 mm, 3 walls, 15 % gyroid</b><span class="why">Three walls rather than two because this part takes impact. Infill does little here; walls do the work.</span></li>
+  <li><b>Test fit every board and motor before you print the rest</b><span class="why">Print the one part that holds the electronics first. If the pocket is tight, you have lost twenty minutes instead of six hours. This is the single most valuable habit in the whole book.</span></li>
+  <li><b>Fit the power switch module</b><span class="why">XA007 wires in series between the battery and the shield. Skipping it means unplugging the battery after every session, and eventually not bothering, and eventually a flat pack.</span></li>
+  <li><b>Wire it with the model open and test from the app</b><span class="why">Use the Test button on each rule before you close the shell. Finding a swapped motor lead after assembly means taking it apart again.</span></li>
+  <li><b>Calibrate the joystick centres</b><span class="why">If the vehicle creeps with the sticks centred, that is joystick drift. Fix it in the app with mid-point calibration and a slightly larger dead zone rather than living with it.</span></li>
+  <li><b>Then design your own around the CAD models</b><span class="why">Once one official model works, you know your clearances are right on your printer. Now Book 4 applies: make the chassis parametric, with the board pocket driven by a variable, and you can resize the whole vehicle.</span></li>
+</ol>
+
+<h3>Where this goes next</h3>
+<p>The genuinely interesting direction is combining Book 4 with this one. A parametric chassis generator where wheelbase, track width and body height are sliders, with the XA004 receiver pocket and the motor mounts positioned by rule rather than by hand, is a few hundred lines of OpenSCAD and a model other people would actually use.</p>
+
+<footer class="doc">Book 5 of 5 · CyberBrick · component specifications and LED codes from Bambu Lab's CyberBrick wiki, read 1 December 2026 · firmware and programming limits are community-reported and marked in the text</footer><div class="pager"><a href="04-parametric-design.html">&#8592; <b>Parametric Design</b></a><a href="pdf/05-cyberbrick.pdf"><b>Download PDF</b></a></div></main>
+<script>
+(function(){
+  var r=document.documentElement, b=document.getElementById('th');
+  try{ var s=localStorage.getItem('t3d'); if(s) r.setAttribute('data-theme',s); }catch(e){}
+  b&&b.addEventListener('click',function(){
+    var cur=r.getAttribute('data-theme');
+    if(!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var nxt = cur==='dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme',nxt);
+    try{ localStorage.setItem('t3d',nxt); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
